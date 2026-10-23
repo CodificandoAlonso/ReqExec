@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Salidas generadas (make docs, make demo, make package)
+build/
+dist/
+
+# Secretos: las credenciales van en variables de entorno, nunca en el repositorio
+.env
+*.pem
+
+# Estado local de Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+
+# Perfil que genera la demo 3 al aceptarlo en la web (no se versiona: se crea desde documentos)
+domains/warehouse/
+
+llm-cache.yaml
+
+.claude
