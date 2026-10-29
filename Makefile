@@ -1,0 +1,66 @@
+# ReqExec: punto de entrada único. `make help` lista los objetivos.
+#
+#   make all     instala, comprueba, documenta, construye la imagen, la despliega y la prueba
+#   make check   lo que hay que pasar antes de subir cambios (lo mismo que la CI)
+
+SHELL := /bin/bash
+# Donde deja uv su instalador: así `make install` funciona en una máquina limpia.
+export PATH := $(HOME)/.local/bin:$(PATH)
+.DEFAULT_GOAL := help
+
+RUN    := uv run
+IMAGE  ?= reqexec:local
+NAME   ?= reqexec
+PORT   ?= 8000
+GRUPO  ?= reqexec
+
+# Variables de .env (si existe) para todos los objetivos; los valores van sin comillas
+-include .env
+export
+
+.PHONY: help
+help: ## Lista los objetivos
+	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  %-12s %s\n",$$1,$$2}'
+
+# --- entorno -------------------------------------------------------------------------------
+
+.PHONY: install
+install: ## Instala uv (si falta) y las dependencias en .venv
+	@command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+	uv sync --frozen
+
+# --- calidad -------------------------------------------------------------------------------
+
+.PHONY: lint
+lint: ## Estilo y formato (ruff)
+	$(RUN) ruff check .
+	$(RUN) ruff format --check .
+
+.PHONY: format
+format: ## Aplica el formato y los arreglos automáticos de ruff
+	$(RUN) ruff check --fix .
+	$(RUN) ruff format .
+
+.PHONY: typecheck
+typecheck: ## Tipos (mypy)
+	$(RUN) mypy
+
+.PHONY: test
+test: ## Pruebas unitarias y funcionales con cobertura (mínimo 80 %)
+	$(RUN) pytest --cov --cov-report=term --cov-report=xml --cov-fail-under=80
+
+.PHONY: trace
+trace: ## Matriz de trazabilidad (falla si un requisito hecho no tiene prueba)
+	$(RUN) python scripts/trazabilidad.py
+
+.PHONY: quality
+quality: ## Métricas de calidad del código (complejidad e índice de mantenibilidad)
+	@mkdir -p build/docs
+	{ echo "# Métricas de calidad"; echo; echo '```text'; \
+	  echo "## Complejidad ciclomática (radon cc)"; $(RUN) radon cc -s -a src; \
+	  echo; echo "## Índice de mantenibilidad (radon mi)"; $(RUN) radon mi -s src; \
+	  echo '```'; } > build/docs/calidad.md
+	@echo "Métricas: build/docs/calidad.md"
+
+.PHONY: check
+check: lint typecheck test trace ## Todo lo que comprueba la CI
