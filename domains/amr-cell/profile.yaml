@@ -1,0 +1,78 @@
+# Perfil amr-cell sobre el núcleo universal reqexec-core.
+#
+# Dominio de la demo, sin escribir PDDL: las pruebas comprueban que los 8 requisitos de
+# examples/amr-cell dan el veredicto esperado y que se detecta el conflicto mínimo
+# REQ-OP-001/005/006.
+#
+# Estructura de un perfil:
+#   classes      especialización de las clases del núcleo (TBox de dominio)
+#   individuals  objetos del dominio con su clase (ABox)
+#   vocabulary   alias de dominio -> propiedades/acciones del núcleo (lo que ve el LLM y la IR)
+#   scenario     estado inicial
+
+name: amr-cell
+extends: reqexec-core
+description: >-
+  Un AMR con batería recoge la pieza P1 en la estación S1, debe inspeccionarla en QC y
+  entregarla en S2. Hay un muelle de carga (DOCK) y una zona restringida Z1 (atajo entre S1 y
+  S2) con la puerta abierta, en la que el robot no puede entrar. La batería se discretiza en
+  11 niveles (0 %..100 %): cada desplazamiento consume un nivel y cada carga añade uno.
+
+classes:
+  MobileRobot: { subclass_of: Agent, description: Robot móvil autónomo (AMR). }
+  Station: { subclass_of: Location, description: Estación de trabajo de la célula. }
+  RestrictedZone: { subclass_of: Location, description: Zona con acceso controlado por puerta. }
+  Part: { subclass_of: Item, description: Pieza fabricada. }
+  QualityInspection: { subclass_of: Capability, description: Control de calidad de una pieza. }
+
+individuals:
+  amr: { class: MobileRobot, description: El AMR de la célula. }
+  dock: { class: Station, description: Muelle de carga (DOCK); el AMR empieza aquí. }
+  s1: { class: Station, description: Estación de recogida S1. }
+  qc: { class: Station, description: Estación de inspección (control de calidad) QC. }
+  s2: { class: Station, description: Estación de entrega S2. }
+  z1: { class: RestrictedZone, description: "Zona restringida Z1, atajo entre S1 y S2." }
+  p1: { class: Part, description: "Pieza P1; se recoge en S1, se inspecciona en QC y se entrega en S2." }
+  inspection: { class: QualityInspection, description: Inspección de calidad. }
+
+# Recurso energético: escalón PDDL -> valor (%).
+resource:
+  property: energy_level
+  levels: { b0: 0, b1: 10, b2: 20, b3: 30, b4: 40, b5: 50, b6: 60, b7: 70, b8: 80, b9: 90, b10: 100 }
+
+# Vocabulario de dominio (el mismo que domains/amr-cell, para que la IR existente sirva tal cual).
+#   core: propiedad/acción del núcleo;  of: sujeto por defecto si la condición no lo da;
+#   bind: valores fijos de los parámetros extra del núcleo.
+vocabulary:
+  variables:
+    position: { core: agent_location, of: amr, description: Ubicación del AMR (value = location). }
+    part_location: { core: item_location, description: "Ubicación de una pieza (of = part, value = location)." }
+    holding: { core: holding, of: amr, description: Pieza que lleva el AMR (value = part). }
+    hand_empty: { core: agent_free, of: amr, description: El AMR no lleva ninguna pieza (value = true). }
+    inspected:
+      core: capability_done
+      bind: { capability: inspection }
+      description: La pieza está inspeccionada (of = part, value = true | false).
+  invariant_variables:
+    battery: { core: energy_level, of: amr, description: Nivel de batería del AMR en %. }
+  actions:
+    move: { core: navigate, description: Moverse a una ubicación conectada (consume batería). }
+    charge: { core: recharge, description: Cargar un nivel de batería en un cargador. }
+    pick: { core: pick, description: Coger una pieza. }
+    inspect:
+      core: perform
+      bind: { capability: inspection }
+      description: Inspeccionar la pieza en una estación de inspección.
+    drop: { core: place, description: Dejar la pieza en la ubicación actual. }
+
+scenario:
+  agents:
+    amr: { at: dock, level: b7, free: true }
+  items:
+    p1: { at: s1, pending: [inspection] }
+  connections: [[dock, s1], [s1, qc], [qc, s2], [s1, z1], [z1, s2]]
+  rechargers: [dock]
+  offers: { qc: [inspection] }
+  restricted: [z1]
+  guard_open: [z1]           # puerta abierta
+  enabled: [recharge, inspection]
