@@ -1,0 +1,140 @@
+# reqexec-core: núcleo ontológico UNIVERSAL de ReqExec (TBox).
+#
+# Qué es: el conjunto cerrado de clases, propiedades de estado y acciones sobre el que se
+# formaliza CUALQUIER requisito verificable por planificación. Los dominios concretos (perfiles,
+# en domains/<nombre>/profile.yaml) solo especializan estas clases y aportan individuos y escenario
+# (ABox); no escriben PDDL ni código.
+#
+# Por qué así (resumen; detalle en docs/ADR-010):
+#   - Las normas IEEE de ontologías para robótica separan un núcleo común (IEEE 1872-2015 CORA,
+#     sobre la ontología superior SUMO) de las extensiones de dominio (IEEE 1872.2-2021 AuR,
+#     IEEE 1872.1-2024 representación de tareas). Aquí se replica esa estratificación:
+#     núcleo (este fichero) -> perfil de dominio -> escenario.
+#   - Los trabajos recientes que generan PDDL desde modelos de ingeniería (p. ej. Nabizada et
+#     al., IEEE ETFA 2025 y CASE 2026, desde SysML y desde AAS/capacidades) muestran que el
+#     PDDL puede derivarse de un modelo semántico de capacidades en lugar de escribirse a mano
+#     por dominio. Aquí se lleva al extremo seguro: un único PDDL núcleo curado + datos.
+#   - Los patrones de especificación de misiones robóticas (Menghi et al., IEEE TSE 2021)
+#     son independientes del dominio; para que lo sea también el vocabulario, el dominio debe
+#     ser genérico. Este núcleo es el «mínimo común» de esos patrones (posición, objeto,
+#     capacidad aplicada, recurso).
+#
+# Los alineamientos ("aligns") son PROPUESTAS de correspondencia conceptual para la
+# interoperabilidad semántica (exportación OWL en ontology/core.ttl). Los textos normativos
+# IEEE son de pago: antes de declararlos «conformes» hay que revisarlos contra la norma.
+
+id: reqexec-core
+version: 1.0.0
+iri: https://w3id.org/reqexec/core#
+pddl: core-v1.pddl
+pddl_domain: reqexec-core
+
+# --- clases (tipos PDDL) ----------------------------------------------------------------
+classes:
+  Agent:
+    pddl_type: agent
+    description: Entidad que actúa y se desplaza (robot, vehículo, dron, operario modelado).
+    aligns:
+      ieee1872_cora: Robot
+      sumo: Agent
+      sosa: Platform
+      bfo: "BFO:0000040 (material entity)"
+  Location:
+    pddl_type: location
+    description: Región del espacio en la que puede estar un agente u objeto (nodo del mapa).
+    aligns:
+      ieee1872_pos: PositionRegion
+      bfo: "BFO:0000029 (site)"
+  Item:
+    pddl_type: item
+    description: Objeto manipulable sobre el que se aplican capacidades (pieza, muestra, carga).
+    aligns:
+      sumo: Artifact
+      bfo: "BFO:0000030 (object)"
+  Capability:
+    pddl_type: capability
+    description: >-
+      Proceso que una ubicación ofrece y que transforma el estado de un objeto (inspeccionar,
+      etiquetar, esterilizar…). Corresponde a capacidad/habilidad en los modelos de capacidades
+      de fabricación y a tarea en IEEE 1872.1.
+    aligns:
+      ieee1872_2_aur: Capability
+      ieee1872_1_rtr: Task
+      bfo: "BFO:0000015 (process) — como tipo de proceso"
+  ResourceLevel:
+    pddl_type: level
+    description: Nivel discretizado de un recurso consumible del agente (energía, combustible).
+    aligns:
+      sosa: Result
+      qudt: QuantityValue
+
+# --- propiedades de estado (variables de las condiciones de la IR) ---------------------------
+# predicate: plantilla PDDL con {of} (sujeto) y {value} (objeto o booleano).
+# when_false: plantilla para value=false (STRIPS no tiene negación en metas).
+# Parámetros extra ({capability}) los fija el perfil al definir su alias.
+properties:
+  agent_location:
+    domain: Agent
+    range: Location
+    predicate: (at {of} {value})
+    description: Ubicación del agente.
+  item_location:
+    domain: Item
+    range: Location
+    predicate: (item-at {of} {value})
+    description: Ubicación de un objeto (no transportado).
+  holding:
+    domain: Agent
+    range: Item
+    predicate: (holding {of} {value})
+    description: Objeto que transporta el agente.
+  agent_free:
+    domain: Agent
+    range: boolean
+    predicate: (free {of})
+    description: El agente no transporta nada.
+  capability_done:
+    domain: Item
+    range: boolean
+    parameters: [capability]
+    predicate: (done {of} {capability})
+    when_false: (not-done {of} {capability})
+    description: La capacidad se ha aplicado al objeto.
+
+# --- recursos numéricos (patrón STATE_INVARIANT) ------------------------------------------
+resources:
+  energy_level:
+    domain: Agent
+    unit: percent
+    predicate: (resource-level {of} {value})
+    description: Nivel del recurso energético del agente, cuantizado en escalones.
+
+# --- acciones (patrón ACTION_PROHIBITION) -------------------------------------------------
+# enabler: hecho del estado inicial que habilita la acción; prohibirla = quitarlo.
+#          null = no prohibible (prohibirla anularía cualquier misión).
+actions:
+  navigate:
+    enabler: null
+    description: Desplazarse a una ubicación conectada y accesible (consume un escalón).
+  recharge:
+    enabler: (recharge-enabled)
+    description: Recuperar un escalón de recurso en un punto de recarga.
+  pick:
+    enabler: null
+    description: Coger un objeto en la ubicación actual.
+  perform:
+    parameters: [capability]
+    enabler: (enabled {capability})
+    description: Aplicar una capacidad a un objeto en una ubicación que la ofrece.
+  place:
+    enabler: null
+    description: Dejar el objeto en la ubicación actual.
+
+# --- reglas de derivación del estado inicial (las aplica el compilador) ---------------------
+derivations:
+  connected: Las conexiones no dirigidas se instancian en ambos sentidos.
+  enterable: >-
+    Una ubicación es accesible salvo que sea restringida y tenga la guarda abierta.
+  next: Cadena de escalones ordenados por valor.
+  allowed: Escalones que cumplen todas las invariantes activas.
+  not-done: Para cada objeto y capacidad pendiente.

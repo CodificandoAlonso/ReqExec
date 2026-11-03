@@ -1,0 +1,69 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rxc:  <https://w3id.org/reqexec/core#> .
+
+<https://w3id.org/reqexec/core> a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "ReqExec universal core" .
+
+rxc:alignedWith a owl:AnnotationProperty ;
+    rdfs:comment "Alineamiento propuesto con una ontología externa" .
+
+rxc:Agent a owl:Class ;
+    rxc:alignedWith "ieee1872_cora:Robot" ;
+    rxc:alignedWith "sumo:Agent" ;
+    rxc:alignedWith "sosa:Platform" ;
+    rxc:alignedWith "bfo:BFO:0000040 (material entity)" ;
+    rdfs:comment "Entidad que actúa y se desplaza (robot, vehículo, dron, operario modelado)." .
+
+rxc:Location a owl:Class ;
+    rxc:alignedWith "ieee1872_pos:PositionRegion" ;
+    rxc:alignedWith "bfo:BFO:0000029 (site)" ;
+    rdfs:comment "Región del espacio en la que puede estar un agente u objeto (nodo del mapa)." .
+
+rxc:Item a owl:Class ;
+    rxc:alignedWith "sumo:Artifact" ;
+    rxc:alignedWith "bfo:BFO:0000030 (object)" ;
+    rdfs:comment "Objeto manipulable sobre el que se aplican capacidades (pieza, muestra, carga)." .
+
+rxc:Capability a owl:Class ;
+    rxc:alignedWith "ieee1872_2_aur:Capability" ;
+    rxc:alignedWith "ieee1872_1_rtr:Task" ;
+    rxc:alignedWith "bfo:BFO:0000015 (process) — como tipo de proceso" ;
+    rdfs:comment "Proceso que una ubicación ofrece y que transforma el estado de un objeto (inspeccionar, etiquetar, esterilizar…). Corresponde a capacidad/habilidad en los modelos de capacidades de fabricación y a tarea en IEEE 1872.1." .
+
+rxc:ResourceLevel a owl:Class ;
+    rxc:alignedWith "sosa:Result" ;
+    rxc:alignedWith "qudt:QuantityValue" ;
+    rdfs:comment "Nivel discretizado de un recurso consumible del agente (energía, combustible)." .
+
+rxc:agentLocation a owl:ObjectProperty ;
+    rdfs:domain rxc:Agent ; rdfs:range rxc:Location ;
+    rdfs:comment "Ubicación del agente." .
+
+rxc:itemLocation a owl:ObjectProperty ;
+    rdfs:domain rxc:Item ; rdfs:range rxc:Location ;
+    rdfs:comment "Ubicación de un objeto (no transportado)." .
+
+rxc:holding a owl:ObjectProperty ;
+    rdfs:domain rxc:Agent ; rdfs:range rxc:Item ;
+    rdfs:comment "Objeto que transporta el agente." .
+
+rxc:agentFree a owl:DatatypeProperty ;
+    rdfs:domain rxc:Agent ; rdfs:range xsd:boolean ;
+    rdfs:comment "El agente no transporta nada." .
+
+rxc:capabilityDone a owl:DatatypeProperty ;
+    rdfs:domain rxc:Item ; rdfs:range xsd:boolean ;
+    rdfs:comment "La capacidad se ha aplicado al objeto." .
+
+rxc:energyLevel a owl:DatatypeProperty ;
+    rdfs:domain rxc:Agent ; rdfs:range xsd:integer ;
+    rdfs:comment "Nivel del recurso energético del agente, cuantizado en escalones." .
+
+rxc:connectedTo a owl:ObjectProperty .
+rxc:offers a owl:ObjectProperty .
+rxc:locatedAt a owl:ObjectProperty .
+rxc:restricted a owl:DatatypeProperty ; rdfs:range xsd:boolean .
