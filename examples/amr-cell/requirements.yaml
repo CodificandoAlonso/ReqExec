@@ -1,0 +1,35 @@
+# Requisitos de la demo (dominio amr-cell), con el veredicto esperado de cada uno.
+# Las pruebas funcionales (tests/test_examples.py) comprueban que el sistema da estos veredictos.
+# Si el conjunto se verifica entero, REQ-OP-001 + REQ-OP-005 + REQ-OP-006 forman un conflicto.
+
+- id: REQ-OP-001
+  text: El robot tiene que poder llevar la pieza P1 de S1 a S2 pasando por inspección.
+  expected: SATISFIED
+
+- id: REQ-OP-003
+  text: Durante la misión la batería no debe bajar del 20 %.
+  expected: SATISFIED
+
+- id: REQ-SAF-002
+  text: Nunca debe entrar en una zona restringida con la puerta abierta.
+  expected: SATISFIED # la puerta abierta impide entrar en Z1
+
+- id: REQ-OP-004
+  text: No se entregan piezas sin inspeccionar.
+  expected: VIOLATED # nada impide soltar la pieza sin inspeccionar: falla a propósito
+
+- id: REQ-OP-005
+  text: La batería debe mantenerse por encima del 60 %.
+  expected: SATISFIED
+
+- id: REQ-OP-006
+  text: No se puede cargar durante la misión.
+  expected: SATISFIED
+
+- id: REQ-OP-007
+  text: La misión de entrega tiene que poder hacerse en como máximo 10 acciones.
+  expected: SATISFIED
+
+- id: REQ-UX-001
+  text: La interfaz del robot debe ser intuitiva.
+  expected: NOT_FORMALIZABLE
