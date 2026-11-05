@@ -13,3 +13,4 @@ trazabilidad. Para añadir una, copia la más parecida y usa el siguiente númer
 | [005](ADR-005-monolito-python-fastapi.md) | Un único paquete Python con API FastAPI y web estática |
 | [006](ADR-006-proceso-y-devops.md) | GitHub Flow, Scrum ligero y dos workflows de CI/CD |
 | [007](ADR-007-simplificacion-del-plan-inicial.md) | Se abandona el plan de desarrollo con agentes autónomos |
+| [010](ADR-010-dominio-universal.md) | Dominio universal: núcleo ontológico + perfiles declarativos |
