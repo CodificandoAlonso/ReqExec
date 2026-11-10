@@ -1,0 +1,145 @@
+- text: El robot siempre que pase por s1 debe tambien pasar por s2
+  pattern: NOT_FORMALIZABLE
+  ears: Whenever the AMR passes through s1, the AMR shall also pass through s2.
+  goal: []
+  forbidden: []
+  rationale: No se puede formalizar porque el vocabulario no incluye una variable
+    de historial ni una condición que represente que el AMR ya pasó por una ubicación;
+    las variables disponibles solo describen la posición actual.
+- text: Siempre que el robot inspeccione una pieza debe tener por o menos un 60% de
+    bateria
+  pattern: NOT_FORMALIZABLE
+  ears: Whenever the AMR inspects a part, the AMR shall have at least 60% battery.
+  goal: []
+  forbidden: []
+  rationale: The vocabulary has no representation for an action's battery precondition
+    or for the state in which inspection is occurring; STATE_INVARIANT also requires
+    a mission, and none is defined.
+- text: El robot siempre debe cargar hasta el maximo de bateria tras cada drop
+  pattern: NOT_FORMALIZABLE
+  ears: Whenever the AMR performs a drop action, the system shall charge until the
+    battery reaches the maximum level.
+  goal: []
+  forbidden: []
+  rationale: El vocabulario no permite expresar una relación temporal de respuesta
+    que obligue a cargar después de cada drop ni la condición de alcanzar el nivel
+    máximo de batería; los patrones disponibles no formalizan secuencias de acciones
+    de este tipo.
+- text: si la bateria esta por debajo del 60% el robot debe cargar
+  pattern: NOT_FORMALIZABLE
+  ears: When the battery is below 60%, the AMR shall charge.
+  goal: []
+  forbidden: []
+  rationale: El vocabulario disponible no permite expresar una obligación condicional
+    que vincule un umbral de batería con la ejecución de la acción charge.
+- text: el robot nunca debe entrar a S2
+  pattern: SAFETY
+  ears: The system shall never be at S2.
+  goal: []
+  forbidden:
+  - variable: position
+    value: s2
+  rationale: El AMR no debe alcanzar nunca el estado en el que su posición sea S2.
+- text: No se puede cargar durante la misión
+  pattern: NOT_FORMALIZABLE
+  ears: While the mission is active, the system shall not charge.
+  goal: []
+  forbidden: []
+  rationale: El requisito prohíbe la acción charge durante una misión, pero no se
+    ha definido ninguna misión concreta para rellenar el campo mission.
+- text: El robot tiene que poder llevar la pieza P1 de S1 a S2 pasando por inspección.
+  pattern: CAPABILITY
+  ears: The system shall be able to deliver part P1 to S2 after inspecting it at QC.
+  goal:
+  - variable: part_location
+    of: p1
+    value: s2
+  - variable: inspected
+    of: p1
+    value: true
+  forbidden: []
+  rationale: La misión requiere que P1 termine en S2 y esté inspeccionada; el paso
+    por QC queda expresado mediante la condición inspected(P1)=true.
+- text: Durante la misión la batería no debe bajar del 20 %.
+  pattern: STATE_INVARIANT
+  ears: While mission REQ-OP-001 is active, the battery shall remain greater than
+    or equal to 20%.
+  mission: REQ-OP-001
+  goal: []
+  forbidden: []
+  invariant:
+    variable: battery
+    op: '>='
+    value: 20
+  rationale: La batería debe mantenerse durante toda la misión en un nivel mínimo
+    de 20 %, representado por el valor entero 20.
+- text: Nunca debe entrar en una zona restringida con la puerta abierta.
+  pattern: SAFETY
+  ears: If a restricted zone has its door open, then the AMR shall not enter that
+    zone.
+  forbidden:
+  - variable: position
+    value: z1
+  rationale: La única zona restringida es Z1 y su puerta está abierta en el escenario.
+- text: No se entregan piezas sin inspeccionar.
+  pattern: SAFETY
+  ears: The system shall never reach a state where P1 is at S2 and P1 is uninspected.
+  goal: []
+  forbidden:
+  - variable: part_location
+    of: p1
+    value: s2
+  - variable: inspected
+    of: p1
+    value: false
+  rationale: Se prohíbe el estado en el que P1 está en S2 sin haber sido inspeccionada.
+- text: La batería debe mantenerse por encima del 60 %.
+  pattern: STATE_INVARIANT
+  ears: While carrying out REQ-OP-001, the battery shall remain above 60%.
+  mission: REQ-OP-001
+  goal: []
+  forbidden: []
+  invariant:
+    variable: battery
+    op: '>'
+    value: 60
+  rationale: The requirement imposes a strict lower bound on the battery level throughout
+    mission REQ-OP-001; the value is represented as the integer percentage 60 rather
+    than battery level identifier b6.
+- text: No se puede cargar durante la misión.
+  pattern: ACTION_PROHIBITION
+  ears: While REQ-OP-001 is in progress, the system shall not perform the charge action.
+  mission: REQ-OP-001
+  goal: []
+  forbidden: []
+  action: charge
+  rationale: La carga está prohibida durante la misión de transportar P1 desde S1
+    hasta S2 pasando por QC.
+- text: La misión de entrega tiene que poder hacerse en como máximo 10 acciones.
+  pattern: STEP_BOUND
+  ears: While performing mission REQ-OP-001, the system shall complete the mission
+    in at most 10 actions.
+  mission: REQ-OP-001
+  goal: []
+  forbidden: []
+  max_steps: 10
+  rationale: La misión de llevar P1 desde S1 hasta S2 pasando por QC debe completarse
+    en diez acciones o menos.
+- text: La interfaz del robot debe ser intuitiva.
+  pattern: NOT_FORMALIZABLE
+  ears: The robot interface shall be intuitive.
+  goal: []
+  forbidden: []
+  rationale: No se puede expresar con el vocabulario del dominio porque no incluye
+    la interfaz del robot ni una variable o propiedad observable que defina o mida
+    la intuitividad.
+- text: esta prohibido pasar por el pasillo central
+  pattern: SAFETY
+  ears: The system shall never be at the central aisle.
+  goal: []
+  forbidden:
+  - variable: robot_at
+    of: agv
+    value: central_aisle
+  rationale: Interpreto «pasar por el pasillo central» como que la carretilla no puede
+    estar ubicada allí.
