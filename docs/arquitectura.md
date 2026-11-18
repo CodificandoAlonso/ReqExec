@@ -36,6 +36,27 @@ conservan porque el perfil solo crece, y los que no cabían se vuelven a formali
 (`POST /api/requirements/{id}/refine`): cada petición se reenvía junto con la IR actual y el
 resultado vuelve a quedar pendiente de aprobación.
 
+## Módulos (`src/reqexec/`)
+
+| Módulo | Responsabilidad |
+|---|---|
+| `model.py` | IR (`Requirement`, `Condition`, `Invariant`), patrones y veredictos |
+| `planner.py` | Llama a los planificadores vía unified-planning y valida el plan |
+| `verifier.py` | Veredicto por patrón; consistencia y subconjunto mínimo en conflicto |
+| `llm.py` | Formalizador: prompt, Copilot SDK (BYOK) y modo replay |
+| `profiler.py` | Paso 0: lee documentos (.pdf, .docx, .txt, .md) y pide al LLM un borrador de perfil |
+| `workspace.py` | Requisitos de un perfil y su ciclo de vida (formalizar, aprobar, verificar) |
+| `report.py` | Informe HTML autocontenido (fuentes incrustadas), listo para imprimir |
+| `evidence.py` | Mapa del escenario y traza del plan para la web, con cualquier dominio |
+| `api.py` | API REST (FastAPI) y web (`web/index.html`) |
+| `canonical.py`, `conditions.py` | Registro canónico (ISO/IEC/IEEE 29148 + IR) y notación compacta de condiciones |
+| `bridge.py` | Registros → `Workspace` con política de aprobación; espacio de trabajo → registros |
+| `sources/` | Orígenes por URI: Excel/CSV, ReqIF, SysML v2 textual, SysML v2 API, OSLC RM, biblioteca SQLite |
+| `ontology/` | Dominio: núcleo (`core.yaml`, `core-v1.pddl`, OWL) + perfil; vocabulario, validación e IR → problema PDDL |
+| `examples.py` | Genera los ejemplos en todos los formatos desde `examples/` (`reqexec examples`) |
+| `data/` | Plantilla Excel, JSON Schema, esquema SQL y biblioteca de metadatos SysML |
+| `cli.py` | `reqexec demo/verify/formalize/convert/library/profiles/ontology/template/schema/examples/serve` |
+
 ## Patrones y semántica de los veredictos
 
 | Patrón | Ejemplo | Cómo se verifica | Veredictos |
@@ -50,6 +71,93 @@ resultado vuelve a quedar pendiente de aprobación.
 **Consistencia:** se planifican todas las misiones y restricciones aprobadas a la vez. Si no
 hay plan, un algoritmo de borrado devuelve un subconjunto mínimo en conflicto (en la demo,
 REQ-OP-001 + REQ-OP-005 + REQ-OP-006: no se puede mantener la batería ≥ 60 % sin cargar).
+
+## Añadir un dominio nuevo
+
+Lo normal es un **perfil** del dominio universal: `domains/<nombre>/profile.yaml`, sin PDDL ni
+código (ver «Dominio universal»). No hace falta escribirlo desde cero: `reqexec propose-profile`
+(o «Nuevo dominio con IA» en la web) pide al LLM un borrador a partir de los
+requisitos, una descripción del sistema y los documentos de la empresa. Con `--base <perfil>`
+el LLM propone solo lo que falta y se fusiona con el perfil existente. Se usa con `reqexec verify <fichero> --profile <nombre>` o
+`PUT /api/profile`, que abre un espacio de trabajo vacío: los requisitos de otro dominio usan otro
+vocabulario y no se podrían verificar. Si el núcleo no basta para un dominio, se amplía el núcleo (ADR-012).
+
+## Dominio universal
+
+### Núcleo (`src/reqexec/ontology/core.yaml` + `core-v1.pddl`)
+
+| Clase del núcleo | Tipo PDDL | Alineamiento propuesto |
+|---|---|---|
+| `Agent` | `agent` | CORA `Robot` (IEEE 1872), SUMO `Agent`, SOSA `Platform`, BFO *material entity* |
+| `Location` | `location` | POS `PositionRegion` (IEEE 1872), BFO *site* |
+| `Item` | `item` | SUMO `Artifact`, BFO *object* |
+| `Capability` | `capability` | capacidad (IEEE 1872.2 AuR), tarea (IEEE 1872.1), modelos de capacidades/habilidades |
+| `ResourceLevel` | `level` | nivel discretizado de un recurso (energía) |
+
+Propiedades de estado: `agent_location`, `item_location`, `holding`, `agent_free`,
+`capability_done`; recurso: `energy_level`; acciones: `navigate`, `recharge`, `pick`,
+`perform(capacidad)`, `place`. El PDDL núcleo es único, curado y multiagente.
+`reqexec ontology` lo exporta a OWL 2 (`src/reqexec/ontology/core.ttl`).
+
+### Perfiles (`domains/<nombre>/profile.yaml`)
+
+Un perfil declara, sin PDDL ni código:
+
+```yaml
+name: drone-delivery            # carpeta domains/drone-delivery/
+extends: reqexec-core
+classes:
+  Drone: { subclass_of: Agent }
+  Parcel: { subclass_of: Item }
+  Handover: { subclass_of: Capability }
+individuals:
+  d1: { class: Drone }
+  hub: { class: Location }
+  a: { class: Location }
+  b: { class: Location }
+  parcel1: { class: Parcel }
+  handover: { class: Handover }
+resource: { property: energy_level, levels: { e0: 0, e1: 25, e2: 50, e3: 75, e4: 100 } }
+vocabulary:                      # lo que ven el LLM y la IR
+  variables:
+    drone_at: { core: agent_location, of: d1 }
+    parcel_at: { core: item_location }
+    handed_over: { core: capability_done, bind: { capability: handover } }
+  invariant_variables: { battery: { core: energy_level, of: d1 } }
+  actions:
+    fly: { core: navigate }
+    grab: { core: pick }
+    release: { core: place }
+    hand_over: { core: perform, bind: { capability: handover } }
+scenario:                        # estado inicial
+  agents: { d1: { at: hub, level: e4 } }
+  items: { parcel1: { at: hub, pending: [handover] } }
+  connections: [[hub, a], [a, b]]
+  rechargers: [hub]
+  offers: { b: [handover] }
+  enabled: [recharge, handover]
+```
+
+Este ejemplo funciona tal cual (probado como tercer dominio: con `battery >= 50` la misión se
+cumple; con `battery >= 75` es inalcanzable). Para usar perfiles de otra carpeta:
+`REQEXEC_DOMAINS_DIR=/ruta/dominios reqexec verify reqs.csv --profile drone-delivery`.
+
+Al cargarlo se valida contra el núcleo: clases e individuos, el tipo de cada individuo en cada
+rol del escenario y que el vocabulario apunte a propiedades y acciones existentes. Un error
+de perfil falla al cargar, con la lista de problemas.
+
+La comprobación de la IR también es **tipada**: `part_location(amr) = s1` se rechaza porque
+`amr` no es un `Item`.
+
+### Los dos dominios de ejemplo
+
+- `domains/amr-cell/profile.yaml`: la célula AMR de la demo. Los 8 requisitos dan el
+  veredicto del oráculo `examples/amr-cell/requirements.yaml` y el conflicto mínimo
+  REQ-OP-001 + 005 + 006. REQ-OP-004 falla a propósito: nada en el dominio impide entregar la
+  pieza sin inspeccionar.
+- `domains/hospital-logistics`: robot tractor de hospital, otro vocabulario (`drive`, `load`,
+  `scan`, `seal`…), dos capacidades, jerarquía de clases de dos niveles, UCI restringida y 9
+  requisitos con oráculo propio (`examples/hospital-logistics/requirements.yaml`).
 
 ## Decisiones de diseño
 
@@ -105,3 +213,31 @@ Nota honesta: las referencias se han localizado y comprobado por sus metadatos (
 IEEE Xplore: título, autores, DOI); no he tenido acceso al texto completo de todas, así que su
 influencia se describe a nivel conceptual. Los alineamientos con CORA/AuR son propuestas: los
 textos normativos IEEE son de pago y conviene revisarlos antes de declarar conformidad.
+
+## Limitaciones
+
+- **Conectores de red** probados con servidores simulados y un volcado JSON **sintético** de
+  la SysML v2 API (construido con las propiedades de la especificación, no capturado de un
+  servidor real). Antes de producción: probar contra la herramienta MBSE y contra DOORS Next
+  (su autenticación Jazz/OAuth no está implementada; sí *Bearer* y *Basic*).
+- **SysML v2**: lector de subconjunto; no valida semántica. Recomendado: validar los `.sysml`
+  exportados con la *Pilot Implementation* de la OMG en la CI.
+- **ReqIF**: el texto se importa como texto plano (sin formato XHTML ni imágenes); las líneas
+  en blanco del enunciado no se conservan.
+- **Hallazgo sobre la semántica del núcleo** (se respeta a propósito, no se ha cambiado): en la
+  comprobación de consistencia, una cota de pasos (`STEP_BOUND`) de una misión se aplica al
+  plan **conjunto** de todas las misiones. Con varias misiones (perfil hospital) aparece el
+  conflicto HOS-001 + HOS-002 + HOS-007 aunque cada misión por separado cumpla su cota. Se
+  propone al equipo decidir si la cota debe ser por misión.
+- **Núcleo v1**: un único recurso por perfil, invariantes globales a todos los agentes, sin
+  acciones temporales ni numéricas (PDDL 2.1). El cuantificador `of: "*"` solo existe en SAFETY
+  («ningún objeto…»); no hay «todos los objetos» en misiones ni invariantes.
+- **Web de la demo**: el mapa de evidencia (`/api/domain/map` y la traza de
+  `/api/results/{id}/plan`) se dibuja con cualquier dominio, pero solo muestra el primer agente
+  del escenario y coloca las zonas por capas (distancia al robot), sin evitar cruces en
+  topologías grandes. Los nombres de más de 14 caracteres se recortan en el mapa (el nombre
+  completo sale al pasar el ratón).
+- **Propuesta de perfil**: cada documento se trunca a 20 000 caracteres y la propuesta necesita
+  un LLM real (no hay modo replay; el YAML guardado hace de grabación).
+- **RF-13 (grafo RDF)** sigue pendiente; el núcleo ya se exporta a OWL y OSLC a RDF/XML, así que
+  el grafo de trazabilidad puede construirse sobre estos artefactos.

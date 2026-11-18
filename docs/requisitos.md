@@ -16,14 +16,14 @@ La matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas se genera con `make doc
 | Id | Requisito | Verificación | Estado |
 |---|---|---|---|
 | RF-01 | El sistema importa requisitos en lenguaje natural desde un fichero YAML o desde la web, con un identificador único por requisito. | Prueba funcional con los ejemplos | Pendiente |
-| RF-02 | Un formalizador basado en IA generativa traduce cada requisito a una IR tipada (patrón, condiciones, EARS e interpretación) que se valida contra el modelo de datos. La persona puede pedirle retoques en lenguaje natural. | Pruebas unitarias del formalizador | Pendiente |
-| RF-03 | La IR solo puede usar el vocabulario del dominio y ningún requisito se verifica sin aprobación humana de su IR. | Pruebas unitarias y de API | Pendiente |
-| RF-04 | El sistema compila la IR a un problema PDDL de forma determinista sobre el núcleo curado y el perfil del dominio. | Pruebas del dominio universal (determinismo del problema) | Pendiente |
-| RF-05 | El sistema emite un veredicto (SATISFIED, VIOLATED, UNREACHABLE, UNKNOWN, NOT_FORMALIZABLE) para cada requisito según su patrón. | Pruebas funcionales por patrón | Pendiente |
-| RF-06 | Todo plan o contraejemplo se valida antes de mostrarse como evidencia. | Pruebas funcionales | Pendiente |
-| RF-07 | Si un conjunto de requisitos es inconsistente, el sistema devuelve un subconjunto mínimo en conflicto. | Caso REQ-OP-001/005/006 | Pendiente |
+| RF-02 | Un formalizador basado en IA generativa traduce cada requisito a una IR tipada (patrón, condiciones, EARS e interpretación) que se valida contra el modelo de datos. La persona puede pedirle retoques en lenguaje natural. | Pruebas unitarias del formalizador | Hecho |
+| RF-03 | La IR solo puede usar el vocabulario del dominio y ningún requisito se verifica sin aprobación humana de su IR. | Pruebas unitarias y de API | Hecho |
+| RF-04 | El sistema compila la IR a un problema PDDL de forma determinista sobre el núcleo curado y el perfil del dominio. | Pruebas del dominio universal (determinismo del problema) | Hecho |
+| RF-05 | El sistema emite un veredicto (SATISFIED, VIOLATED, UNREACHABLE, UNKNOWN, NOT_FORMALIZABLE) para cada requisito según su patrón. | Pruebas funcionales por patrón | Hecho |
+| RF-06 | Todo plan o contraejemplo se valida antes de mostrarse como evidencia. | Pruebas funcionales | Hecho |
+| RF-07 | Si un conjunto de requisitos es inconsistente, el sistema devuelve un subconjunto mínimo en conflicto. | Caso REQ-OP-001/005/006 | Hecho |
 | RF-08 | El usuario puede editar, aprobar, retirar la aprobación y eliminar requisitos. | Prueba de API | Pendiente |
-| RF-09 | El sistema genera un informe HTML con texto, IR, veredicto, evidencia y problema PDDL de cada requisito. | Prueba de CLI y de API | Pendiente |
+| RF-09 | El sistema genera un informe HTML con texto, IR, veredicto, evidencia y problema PDDL de cada requisito. | Prueba de CLI y de API | Hecho |
 | RF-10 | El sistema expone sus funciones en una API REST descrita en OpenAPI y en una web para la demo. | Prueba de API | Pendiente |
 | RF-11 | El sistema exporta cada requisito aprobado como elemento SysML v2 textual. | Prueba unitaria | Pendiente |
 | RF-12 | El sistema importa y exporta requisitos en ReqIF. | Prueba funcional | Pendiente |
@@ -37,9 +37,9 @@ La matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas se genera con `make doc
 
 | Id | Requisito | Verificación | Estado |
 |---|---|---|---|
-| RNF-01 | El proveedor y el modelo de LLM se configuran con variables de entorno, sin tocar código (GitHub Copilot SDK, con BYOK). | Prueba unitaria de configuración | Pendiente |
-| RNF-02 | Con la misma IR aprobada y el mismo perfil del dominio, el veredicto y el plan son idénticos en ejecuciones repetidas. | Prueba de reproducibilidad | Pendiente |
-| RNF-03 | Todo el sistema (pruebas, CI y demo) funciona sin red con respuestas grabadas del LLM (modo replay). | Pruebas del modo replay | Pendiente |
+| RNF-01 | El proveedor y el modelo de LLM se configuran con variables de entorno, sin tocar código (GitHub Copilot SDK, con BYOK). | Prueba unitaria de configuración | Hecho |
+| RNF-02 | Con la misma IR aprobada y el mismo perfil del dominio, el veredicto y el plan son idénticos en ejecuciones repetidas. | Prueba de reproducibilidad | Hecho |
+| RNF-03 | Todo el sistema (pruebas, CI y demo) funciona sin red con respuestas grabadas del LLM (modo replay). | Pruebas del modo replay | Hecho |
 | RNF-04 | `make all` construye, prueba, documenta, despliega y arranca el sistema en una máquina limpia con Docker, make, git y uv. | CI: job `all` | Pendiente |
-| RNF-05 | La cobertura de líneas es de al menos el 80 % y el código pasa ruff y mypy sin errores. | CI: job `check` | Pendiente |
+| RNF-05 | La cobertura de líneas es de al menos el 80 % y el código pasa ruff y mypy sin errores. | CI: job `check` | Hecho |
 | RNF-06 | La verificación de cada requisito de la demo tarda menos de 10 s. | Prueba de rendimiento | Pendiente |
