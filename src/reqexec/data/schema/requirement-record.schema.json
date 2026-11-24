@@ -1,0 +1,470 @@
+{
+  "$defs": {
+    "Condition": {
+      "description": "Una condición sobre una variable de estado del dominio, p. ej. part_location(p1) == s2.",
+      "properties": {
+        "variable": {
+          "description": "Variable de estado del vocabulario del dominio",
+          "title": "Variable",
+          "type": "string"
+        },
+        "of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Objeto al que se refiere (si aplica). En SAFETY, \"*\" = cualquier objeto",
+          "title": "Of"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "description": "Valor: un objeto del dominio o true/false",
+          "title": "Value"
+        }
+      },
+      "required": [
+        "variable",
+        "value"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "FormalSpec": {
+      "description": "La IR de ReqExec sin identificador, texto ni aprobación.",
+      "properties": {
+        "pattern": {
+          "$ref": "#/$defs/Pattern"
+        },
+        "ears": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ears"
+        },
+        "mission": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mission"
+        },
+        "goal": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Goal",
+          "type": "array"
+        },
+        "forbidden": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Forbidden",
+          "type": "array"
+        },
+        "invariant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Invariant"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "max_steps": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Steps"
+        },
+        "interpretation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Interpretación formal (campo 'rationale' de la IR)",
+          "title": "Interpretation"
+        }
+      },
+      "required": [
+        "pattern"
+      ],
+      "title": "FormalSpec",
+      "type": "object"
+    },
+    "Invariant": {
+      "description": "Invariante numérica, p. ej. battery >= 20 (%).",
+      "properties": {
+        "variable": {
+          "default": "battery",
+          "title": "Variable",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            ">=",
+            ">",
+            "<=",
+            "<"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "title": "Invariant",
+      "type": "object"
+    },
+    "LinkKind": {
+      "enum": [
+        "DERIVES_FROM",
+        "REFINES",
+        "CONSTRAINS"
+      ],
+      "title": "LinkKind",
+      "type": "string"
+    },
+    "Pattern": {
+      "description": "Patrones de requisito que el sistema sabe verificar.",
+      "enum": [
+        "CAPABILITY",
+        "SAFETY",
+        "STATE_INVARIANT",
+        "ACTION_PROHIBITION",
+        "STEP_BOUND",
+        "NOT_FORMALIZABLE"
+      ],
+      "title": "Pattern",
+      "type": "string"
+    },
+    "Priority": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "Provenance": {
+      "description": "De dónde viene el registro (no forma parte del contenido ni del hash).",
+      "properties": {
+        "format": {
+          "description": "xlsx, csv, reqif, sysml, sysml-api, oslc-rm, library…",
+          "title": "Format",
+          "type": "string"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        },
+        "native_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id nativo en el origen (IDENTIFIER ReqIF, @id SysML, URI…)",
+          "title": "Native Id"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        }
+      },
+      "required": [
+        "format"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RequirementType": {
+      "description": "Tipos de requisito (ISO/IEC/IEEE 29148:2018, cláusula 5.2).",
+      "enum": [
+        "FUNCTIONAL",
+        "PERFORMANCE",
+        "INTERFACE",
+        "OPERATIONAL",
+        "SAFETY",
+        "SECURITY",
+        "USABILITY",
+        "CONSTRAINT"
+      ],
+      "title": "RequirementType",
+      "type": "string"
+    },
+    "Status": {
+      "description": "Estado en el ciclo de vida del requisito en la herramienta de origen.",
+      "enum": [
+        "DRAFT",
+        "PROPOSED",
+        "APPROVED",
+        "BASELINED",
+        "REJECTED",
+        "DEPRECATED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "TraceLink": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/LinkKind"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "target"
+      ],
+      "title": "TraceLink",
+      "type": "object"
+    },
+    "VerificationMethod": {
+      "description": "Métodos de verificación (ISO/IEC/IEEE 29148:2018, 6.5; INCOSE SE Handbook).\n\nLa verificación por planificación de ReqExec es ``ANALYSIS`` (análisis formal).",
+      "enum": [
+        "INSPECTION",
+        "ANALYSIS",
+        "DEMONSTRATION",
+        "TEST"
+      ],
+      "title": "VerificationMethod",
+      "type": "string"
+    }
+  },
+  "description": "Requisito canónico (atributos de ISO/IEC/IEEE 29148 + parte formal opcional).",
+  "properties": {
+    "id": {
+      "description": "Identificador único y estable",
+      "minLength": 1,
+      "pattern": "^\\S+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "description": "Enunciado en lenguaje natural",
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RequirementType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "priority": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Priority"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "status": {
+      "$ref": "#/$defs/Status",
+      "default": "DRAFT"
+    },
+    "verification_method": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VerificationMethod"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Justificación de negocio",
+      "title": "Rationale"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Parte interesada o documento origen",
+      "title": "Source"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Owner"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/TraceLink"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "attributes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Atributos adicionales del origen (sin pérdida)",
+      "title": "Attributes",
+      "type": "object"
+    },
+    "formal": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FormalSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Provenance"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "text"
+  ],
+  "title": "RequirementRecord",
+  "type": "object"
+}
