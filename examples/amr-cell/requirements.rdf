@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc="http://open-services.net/ns/core#"
+         xmlns:oslc_rm="http://open-services.net/ns/rm#" xmlns:rx="https://w3id.org/reqexec/ns#">
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-OP-001">
+    <dcterms:identifier>REQ-OP-001</dcterms:identifier>
+    <dcterms:title>Misión de entrega</dcterms:title>
+    <dcterms:description>El robot tiene que poder llevar la pieza P1 de S1 a S2 pasando por inspección.</dcterms:description>
+    <rx:type>FUNCTIONAL</rx:type>
+    <rx:priority>CRITICAL</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:source>Jefe de célula</rx:source>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>CAPABILITY</rx:pattern>
+    <rx:ears>The system shall be able to deliver part P1 to S2 after inspecting it at QC.</rx:ears>
+    <rx:goal>part_location(p1) = s2; inspected(p1)</rx:goal>
+    <rx:interpretation>La misión requiere que P1 termine en S2 y esté inspeccionada; el paso por QC queda expresado mediante la condición inspected(P1)=true.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-OP-003">
+    <dcterms:identifier>REQ-OP-003</dcterms:identifier>
+    <dcterms:title>Batería mínima 20 %</dcterms:title>
+    <dcterms:description>Durante la misión la batería no debe bajar del 20 %.</dcterms:description>
+    <oslc_rm:decomposes rdf:resource="urn:reqexec:requirement:REQ-OP-001"/>
+    <rx:type>OPERATIONAL</rx:type>
+    <rx:priority>HIGH</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>STATE_INVARIANT</rx:pattern>
+    <rx:ears>While mission REQ-OP-001 is active, the battery shall remain greater than or equal to 20%.</rx:ears>
+    <rx:mission>REQ-OP-001</rx:mission>
+    <rx:invariant>battery &gt;= 20</rx:invariant>
+    <rx:interpretation>La batería debe mantenerse durante toda la misión en un nivel mínimo de 20 %, representado por el valor entero 20.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-SAF-002">
+    <dcterms:identifier>REQ-SAF-002</dcterms:identifier>
+    <dcterms:title>Zona restringida</dcterms:title>
+    <dcterms:description>Nunca debe entrar en una zona restringida con la puerta abierta.</dcterms:description>
+    <rx:type>SAFETY</rx:type>
+    <rx:priority>CRITICAL</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:source>ISO 3691-4</rx:source>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>SAFETY</rx:pattern>
+    <rx:ears>If a restricted zone has its door open, then the AMR shall not enter that zone.</rx:ears>
+    <rx:forbidden>position = z1</rx:forbidden>
+    <rx:interpretation>La única zona restringida es Z1 y su puerta está abierta en el escenario.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-OP-004">
+    <dcterms:identifier>REQ-OP-004</dcterms:identifier>
+    <dcterms:title>Solo piezas inspeccionadas</dcterms:title>
+    <dcterms:description>No se entregan piezas sin inspeccionar.</dcterms:description>
+    <rx:type>SAFETY</rx:type>
+    <rx:priority>HIGH</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:source>Calidad</rx:source>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>SAFETY</rx:pattern>
+    <rx:ears>The system shall never reach a state where P1 is at S2 and P1 is uninspected.</rx:ears>
+    <rx:forbidden>part_location(p1) = s2; not inspected(p1)</rx:forbidden>
+    <rx:interpretation>Se prohíbe el estado en el que P1 está en S2 sin haber sido inspeccionada.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-OP-005">
+    <dcterms:identifier>REQ-OP-005</dcterms:identifier>
+    <dcterms:title>Batería mínima 60 %</dcterms:title>
+    <dcterms:description>La batería debe mantenerse por encima del 60 %.</dcterms:description>
+    <oslc_rm:decomposes rdf:resource="urn:reqexec:requirement:REQ-OP-001"/>
+    <rx:type>OPERATIONAL</rx:type>
+    <rx:priority>MEDIUM</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>STATE_INVARIANT</rx:pattern>
+    <rx:ears>While carrying out REQ-OP-001, the battery shall remain above 60%.</rx:ears>
+    <rx:mission>REQ-OP-001</rx:mission>
+    <rx:invariant>battery &gt; 60</rx:invariant>
+    <rx:interpretation>The requirement imposes a strict lower bound on the battery level throughout mission REQ-OP-001; the value is represented as the integer percentage 60 rather than battery level identifier b6.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-OP-006">
+    <dcterms:identifier>REQ-OP-006</dcterms:identifier>
+    <dcterms:title>Sin carga en misión</dcterms:title>
+    <dcterms:description>No se puede cargar durante la misión.</dcterms:description>
+    <oslc_rm:decomposes rdf:resource="urn:reqexec:requirement:REQ-OP-001"/>
+    <rx:type>OPERATIONAL</rx:type>
+    <rx:priority>MEDIUM</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>ACTION_PROHIBITION</rx:pattern>
+    <rx:ears>While REQ-OP-001 is in progress, the system shall not perform the charge action.</rx:ears>
+    <rx:mission>REQ-OP-001</rx:mission>
+    <rx:action>charge</rx:action>
+    <rx:interpretation>La carga está prohibida durante la misión de transportar P1 desde S1 hasta S2 pasando por QC.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-OP-007">
+    <dcterms:identifier>REQ-OP-007</dcterms:identifier>
+    <dcterms:title>Misión en ≤ 10 acciones</dcterms:title>
+    <dcterms:description>La misión de entrega tiene que poder hacerse en como máximo 10 acciones.</dcterms:description>
+    <oslc_rm:decomposes rdf:resource="urn:reqexec:requirement:REQ-OP-001"/>
+    <rx:type>PERFORMANCE</rx:type>
+    <rx:priority>MEDIUM</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>ANALYSIS</rx:verification_method>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>STEP_BOUND</rx:pattern>
+    <rx:ears>While performing mission REQ-OP-001, the system shall complete the mission in at most 10 actions.</rx:ears>
+    <rx:mission>REQ-OP-001</rx:mission>
+    <rx:max_steps>10</rx:max_steps>
+    <rx:interpretation>La misión de llevar P1 desde S1 hasta S2 pasando por QC debe completarse en diez acciones o menos.</rx:interpretation>
+  </oslc_rm:Requirement>
+  <oslc_rm:Requirement rdf:about="urn:reqexec:requirement:REQ-UX-001">
+    <dcterms:identifier>REQ-UX-001</dcterms:identifier>
+    <dcterms:title>Interfaz intuitiva</dcterms:title>
+    <dcterms:description>La interfaz del robot debe ser intuitiva.</dcterms:description>
+    <rx:type>USABILITY</rx:type>
+    <rx:priority>LOW</rx:priority>
+    <rx:status>APPROVED</rx:status>
+    <rx:verification_method>INSPECTION</rx:verification_method>
+    <rx:source>Operarios</rx:source>
+    <rx:owner>equipo-reqexec</rx:owner>
+    <rx:pattern>NOT_FORMALIZABLE</rx:pattern>
+    <rx:ears>The robot interface shall be intuitive.</rx:ears>
+    <rx:interpretation>No se puede expresar con el vocabulario del dominio porque no incluye la interfaz del robot ni una variable o propiedad observable que defina o mida la intuitividad.</rx:interpretation>
+  </oslc_rm:Requirement>
+</rdf:RDF>

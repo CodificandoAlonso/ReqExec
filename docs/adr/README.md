@@ -14,4 +14,5 @@ trazabilidad. Para añadir una, copia la más parecida y usa el siguiente númer
 | [006](ADR-006-proceso-y-devops.md) | GitHub Flow, Scrum ligero y dos workflows de CI/CD |
 | [007](ADR-007-simplificacion-del-plan-inicial.md) | Se abandona el plan de desarrollo con agentes autónomos |
 | [008](ADR-008-modelo-canonico-y-formatos-estandar.md) | Modelo canónico ISO/IEC/IEEE 29148 y formatos estándar (Excel/CSV, ReqIF, SysML v2) |
+| [009](ADR-009-repositorios-estandar-y-aprobacion.md) | Repositorios estándar (SysML v2 API, OSLC RM, biblioteca SQLite) y política de aprobación |
 | [010](ADR-010-dominio-universal.md) | Dominio universal: núcleo ontológico + perfiles declarativos |
