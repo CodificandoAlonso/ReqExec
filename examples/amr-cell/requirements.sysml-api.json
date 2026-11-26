@@ -1,0 +1,2848 @@
+[
+ {
+  "@id": "pkg-0",
+  "@type": "Package",
+  "declaredName": "AmrCellRequirements",
+  "ownedElement": [
+   {
+    "@id": "req-0"
+   },
+   {
+    "@id": "req-2"
+   },
+   {
+    "@id": "req-3"
+   },
+   {
+    "@id": "req-7"
+   }
+  ]
+ },
+ {
+  "@id": "mdef-ISO29148",
+  "@type": "MetadataDefinition",
+  "declaredName": "ISO29148"
+ },
+ {
+  "@id": "mdef-ReqExecIR",
+  "@type": "MetadataDefinition",
+  "declaredName": "ReqExecIR"
+ },
+ {
+  "@id": "doc-0",
+  "@type": "Documentation",
+  "body": "El robot tiene que poder llevar la pieza P1 de S1 a S2 pasando por inspección.",
+  "owner": {
+   "@id": "req-0"
+  }
+ },
+ {
+  "@id": "meta-0-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Misión de entrega"
+ },
+ {
+  "@id": "meta-0-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "FUNCTIONAL"
+ },
+ {
+  "@id": "meta-0-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "CRITICAL"
+ },
+ {
+  "@id": "meta-0-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-0-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-0-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "source",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "Jefe de célula"
+ },
+ {
+  "@id": "meta-0-ISO29148-f6",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-fv6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-fv6",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-l6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ISO29148-l6",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-0-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-0"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-0-ISO29148-f0"
+   },
+   {
+    "@id": "meta-0-ISO29148-f1"
+   },
+   {
+    "@id": "meta-0-ISO29148-f2"
+   },
+   {
+    "@id": "meta-0-ISO29148-f3"
+   },
+   {
+    "@id": "meta-0-ISO29148-f4"
+   },
+   {
+    "@id": "meta-0-ISO29148-f5"
+   },
+   {
+    "@id": "meta-0-ISO29148-f6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "CAPABILITY"
+ },
+ {
+  "@id": "meta-0-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "The system shall be able to deliver part P1 to S2 after inspecting it at QC."
+ },
+ {
+  "@id": "meta-0-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "goal",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "part_location(p1) = s2; inspected(p1)"
+ },
+ {
+  "@id": "meta-0-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-0-ReqExecIR-l3",
+  "@type": "LiteralString",
+  "value": "La misión requiere que P1 termine en S2 y esté inspeccionada; el paso por QC queda expresado mediante la condición inspected(P1)=true."
+ },
+ {
+  "@id": "meta-0-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-0"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-0-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-0-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-0-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-0-ReqExecIR-f3"
+   }
+  ]
+ },
+ {
+  "@id": "req-0",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_OP_001",
+  "declaredShortName": "REQ-OP-001",
+  "documentation": [
+   {
+    "@id": "doc-0"
+   }
+  ],
+  "owner": {
+   "@id": "pkg-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-0"
+   },
+   {
+    "@id": "meta-0-ISO29148"
+   },
+   {
+    "@id": "meta-0-ReqExecIR"
+   },
+   {
+    "@id": "req-1"
+   },
+   {
+    "@id": "req-4"
+   },
+   {
+    "@id": "req-5"
+   },
+   {
+    "@id": "req-6"
+   }
+  ]
+ },
+ {
+  "@id": "doc-1",
+  "@type": "Documentation",
+  "body": "Durante la misión la batería no debe bajar del 20 %.",
+  "owner": {
+   "@id": "req-1"
+  }
+ },
+ {
+  "@id": "meta-1-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Batería mínima 20 %"
+ },
+ {
+  "@id": "meta-1-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "OPERATIONAL"
+ },
+ {
+  "@id": "meta-1-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "HIGH"
+ },
+ {
+  "@id": "meta-1-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-1-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-1-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-1-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-1"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-1-ISO29148-f0"
+   },
+   {
+    "@id": "meta-1-ISO29148-f1"
+   },
+   {
+    "@id": "meta-1-ISO29148-f2"
+   },
+   {
+    "@id": "meta-1-ISO29148-f3"
+   },
+   {
+    "@id": "meta-1-ISO29148-f4"
+   },
+   {
+    "@id": "meta-1-ISO29148-f5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "STATE_INVARIANT"
+ },
+ {
+  "@id": "meta-1-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "While mission REQ-OP-001 is active, the battery shall remain greater than or equal to 20%."
+ },
+ {
+  "@id": "meta-1-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "mission",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "REQ-OP-001"
+ },
+ {
+  "@id": "meta-1-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "invariant",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-l3",
+  "@type": "LiteralString",
+  "value": "battery >= 20"
+ },
+ {
+  "@id": "meta-1-ReqExecIR-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-1-ReqExecIR-l4",
+  "@type": "LiteralString",
+  "value": "La batería debe mantenerse durante toda la misión en un nivel mínimo de 20 %, representado por el valor entero 20."
+ },
+ {
+  "@id": "meta-1-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-1"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-1-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-1-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-1-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-1-ReqExecIR-f3"
+   },
+   {
+    "@id": "meta-1-ReqExecIR-f4"
+   }
+  ]
+ },
+ {
+  "@id": "req-1",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_OP_003",
+  "declaredShortName": "REQ-OP-003",
+  "documentation": [
+   {
+    "@id": "doc-1"
+   }
+  ],
+  "owner": {
+   "@id": "req-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-1"
+   },
+   {
+    "@id": "meta-1-ISO29148"
+   },
+   {
+    "@id": "meta-1-ReqExecIR"
+   }
+  ]
+ },
+ {
+  "@id": "doc-2",
+  "@type": "Documentation",
+  "body": "Nunca debe entrar en una zona restringida con la puerta abierta.",
+  "owner": {
+   "@id": "req-2"
+  }
+ },
+ {
+  "@id": "meta-2-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Zona restringida"
+ },
+ {
+  "@id": "meta-2-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "SAFETY"
+ },
+ {
+  "@id": "meta-2-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "CRITICAL"
+ },
+ {
+  "@id": "meta-2-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-2-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-2-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "source",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "ISO 3691-4"
+ },
+ {
+  "@id": "meta-2-ISO29148-f6",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-fv6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-fv6",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-l6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ISO29148-l6",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-2-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-2"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-2-ISO29148-f0"
+   },
+   {
+    "@id": "meta-2-ISO29148-f1"
+   },
+   {
+    "@id": "meta-2-ISO29148-f2"
+   },
+   {
+    "@id": "meta-2-ISO29148-f3"
+   },
+   {
+    "@id": "meta-2-ISO29148-f4"
+   },
+   {
+    "@id": "meta-2-ISO29148-f5"
+   },
+   {
+    "@id": "meta-2-ISO29148-f6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "SAFETY"
+ },
+ {
+  "@id": "meta-2-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "If a restricted zone has its door open, then the AMR shall not enter that zone."
+ },
+ {
+  "@id": "meta-2-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "forbidden",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "position = z1"
+ },
+ {
+  "@id": "meta-2-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-2-ReqExecIR-l3",
+  "@type": "LiteralString",
+  "value": "La única zona restringida es Z1 y su puerta está abierta en el escenario."
+ },
+ {
+  "@id": "meta-2-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-2"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-2-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-2-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-2-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-2-ReqExecIR-f3"
+   }
+  ]
+ },
+ {
+  "@id": "req-2",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_SAF_002",
+  "declaredShortName": "REQ-SAF-002",
+  "documentation": [
+   {
+    "@id": "doc-2"
+   }
+  ],
+  "owner": {
+   "@id": "pkg-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-2"
+   },
+   {
+    "@id": "meta-2-ISO29148"
+   },
+   {
+    "@id": "meta-2-ReqExecIR"
+   }
+  ]
+ },
+ {
+  "@id": "doc-3",
+  "@type": "Documentation",
+  "body": "No se entregan piezas sin inspeccionar.",
+  "owner": {
+   "@id": "req-3"
+  }
+ },
+ {
+  "@id": "meta-3-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Solo piezas inspeccionadas"
+ },
+ {
+  "@id": "meta-3-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "SAFETY"
+ },
+ {
+  "@id": "meta-3-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "HIGH"
+ },
+ {
+  "@id": "meta-3-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-3-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-3-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "source",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "Calidad"
+ },
+ {
+  "@id": "meta-3-ISO29148-f6",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-fv6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-fv6",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-l6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ISO29148-l6",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-3-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-3"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-3-ISO29148-f0"
+   },
+   {
+    "@id": "meta-3-ISO29148-f1"
+   },
+   {
+    "@id": "meta-3-ISO29148-f2"
+   },
+   {
+    "@id": "meta-3-ISO29148-f3"
+   },
+   {
+    "@id": "meta-3-ISO29148-f4"
+   },
+   {
+    "@id": "meta-3-ISO29148-f5"
+   },
+   {
+    "@id": "meta-3-ISO29148-f6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "SAFETY"
+ },
+ {
+  "@id": "meta-3-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "The system shall never reach a state where P1 is at S2 and P1 is uninspected."
+ },
+ {
+  "@id": "meta-3-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "forbidden",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "part_location(p1) = s2; not inspected(p1)"
+ },
+ {
+  "@id": "meta-3-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-3-ReqExecIR-l3",
+  "@type": "LiteralString",
+  "value": "Se prohíbe el estado en el que P1 está en S2 sin haber sido inspeccionada."
+ },
+ {
+  "@id": "meta-3-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-3"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-3-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-3-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-3-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-3-ReqExecIR-f3"
+   }
+  ]
+ },
+ {
+  "@id": "req-3",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_OP_004",
+  "declaredShortName": "REQ-OP-004",
+  "documentation": [
+   {
+    "@id": "doc-3"
+   }
+  ],
+  "owner": {
+   "@id": "pkg-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-3"
+   },
+   {
+    "@id": "meta-3-ISO29148"
+   },
+   {
+    "@id": "meta-3-ReqExecIR"
+   }
+  ]
+ },
+ {
+  "@id": "doc-4",
+  "@type": "Documentation",
+  "body": "La batería debe mantenerse por encima del 60 %.",
+  "owner": {
+   "@id": "req-4"
+  }
+ },
+ {
+  "@id": "meta-4-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Batería mínima 60 %"
+ },
+ {
+  "@id": "meta-4-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "OPERATIONAL"
+ },
+ {
+  "@id": "meta-4-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "MEDIUM"
+ },
+ {
+  "@id": "meta-4-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-4-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-4-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-4-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-4"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-4-ISO29148-f0"
+   },
+   {
+    "@id": "meta-4-ISO29148-f1"
+   },
+   {
+    "@id": "meta-4-ISO29148-f2"
+   },
+   {
+    "@id": "meta-4-ISO29148-f3"
+   },
+   {
+    "@id": "meta-4-ISO29148-f4"
+   },
+   {
+    "@id": "meta-4-ISO29148-f5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "STATE_INVARIANT"
+ },
+ {
+  "@id": "meta-4-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "While carrying out REQ-OP-001, the battery shall remain above 60%."
+ },
+ {
+  "@id": "meta-4-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "mission",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "REQ-OP-001"
+ },
+ {
+  "@id": "meta-4-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "invariant",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-l3",
+  "@type": "LiteralString",
+  "value": "battery > 60"
+ },
+ {
+  "@id": "meta-4-ReqExecIR-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-4-ReqExecIR-l4",
+  "@type": "LiteralString",
+  "value": "The requirement imposes a strict lower bound on the battery level throughout mission REQ-OP-001; the value is represented as the integer percentage 60 rather than battery level identifier b6."
+ },
+ {
+  "@id": "meta-4-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-4"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-4-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-4-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-4-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-4-ReqExecIR-f3"
+   },
+   {
+    "@id": "meta-4-ReqExecIR-f4"
+   }
+  ]
+ },
+ {
+  "@id": "req-4",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_OP_005",
+  "declaredShortName": "REQ-OP-005",
+  "documentation": [
+   {
+    "@id": "doc-4"
+   }
+  ],
+  "owner": {
+   "@id": "req-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-4"
+   },
+   {
+    "@id": "meta-4-ISO29148"
+   },
+   {
+    "@id": "meta-4-ReqExecIR"
+   }
+  ]
+ },
+ {
+  "@id": "doc-5",
+  "@type": "Documentation",
+  "body": "No se puede cargar durante la misión.",
+  "owner": {
+   "@id": "req-5"
+  }
+ },
+ {
+  "@id": "meta-5-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Sin carga en misión"
+ },
+ {
+  "@id": "meta-5-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "OPERATIONAL"
+ },
+ {
+  "@id": "meta-5-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "MEDIUM"
+ },
+ {
+  "@id": "meta-5-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-5-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-5-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-5-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-5"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-5-ISO29148-f0"
+   },
+   {
+    "@id": "meta-5-ISO29148-f1"
+   },
+   {
+    "@id": "meta-5-ISO29148-f2"
+   },
+   {
+    "@id": "meta-5-ISO29148-f3"
+   },
+   {
+    "@id": "meta-5-ISO29148-f4"
+   },
+   {
+    "@id": "meta-5-ISO29148-f5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "ACTION_PROHIBITION"
+ },
+ {
+  "@id": "meta-5-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "While REQ-OP-001 is in progress, the system shall not perform the charge action."
+ },
+ {
+  "@id": "meta-5-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "mission",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "REQ-OP-001"
+ },
+ {
+  "@id": "meta-5-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "action",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-l3",
+  "@type": "LiteralString",
+  "value": "charge"
+ },
+ {
+  "@id": "meta-5-ReqExecIR-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-5-ReqExecIR-l4",
+  "@type": "LiteralString",
+  "value": "La carga está prohibida durante la misión de transportar P1 desde S1 hasta S2 pasando por QC."
+ },
+ {
+  "@id": "meta-5-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-5"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-5-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-5-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-5-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-5-ReqExecIR-f3"
+   },
+   {
+    "@id": "meta-5-ReqExecIR-f4"
+   }
+  ]
+ },
+ {
+  "@id": "req-5",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_OP_006",
+  "declaredShortName": "REQ-OP-006",
+  "documentation": [
+   {
+    "@id": "doc-5"
+   }
+  ],
+  "owner": {
+   "@id": "req-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-5"
+   },
+   {
+    "@id": "meta-5-ISO29148"
+   },
+   {
+    "@id": "meta-5-ReqExecIR"
+   }
+  ]
+ },
+ {
+  "@id": "doc-6",
+  "@type": "Documentation",
+  "body": "La misión de entrega tiene que poder hacerse en como máximo 10 acciones.",
+  "owner": {
+   "@id": "req-6"
+  }
+ },
+ {
+  "@id": "meta-6-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Misión en ≤ 10 acciones"
+ },
+ {
+  "@id": "meta-6-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "PERFORMANCE"
+ },
+ {
+  "@id": "meta-6-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "MEDIUM"
+ },
+ {
+  "@id": "meta-6-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-6-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "ANALYSIS"
+ },
+ {
+  "@id": "meta-6-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-6-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-6"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-6-ISO29148-f0"
+   },
+   {
+    "@id": "meta-6-ISO29148-f1"
+   },
+   {
+    "@id": "meta-6-ISO29148-f2"
+   },
+   {
+    "@id": "meta-6-ISO29148-f3"
+   },
+   {
+    "@id": "meta-6-ISO29148-f4"
+   },
+   {
+    "@id": "meta-6-ISO29148-f5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "STEP_BOUND"
+ },
+ {
+  "@id": "meta-6-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "While performing mission REQ-OP-001, the system shall complete the mission in at most 10 actions."
+ },
+ {
+  "@id": "meta-6-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "mission",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "REQ-OP-001"
+ },
+ {
+  "@id": "meta-6-ReqExecIR-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "maxSteps",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-l3",
+  "@type": "LiteralInteger",
+  "value": 10
+ },
+ {
+  "@id": "meta-6-ReqExecIR-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-6-ReqExecIR-l4",
+  "@type": "LiteralString",
+  "value": "La misión de llevar P1 desde S1 hasta S2 pasando por QC debe completarse en diez acciones o menos."
+ },
+ {
+  "@id": "meta-6-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-6"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-6-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-6-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-6-ReqExecIR-f2"
+   },
+   {
+    "@id": "meta-6-ReqExecIR-f3"
+   },
+   {
+    "@id": "meta-6-ReqExecIR-f4"
+   }
+  ]
+ },
+ {
+  "@id": "req-6",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_OP_007",
+  "declaredShortName": "REQ-OP-007",
+  "documentation": [
+   {
+    "@id": "doc-6"
+   }
+  ],
+  "owner": {
+   "@id": "req-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-6"
+   },
+   {
+    "@id": "meta-6-ISO29148"
+   },
+   {
+    "@id": "meta-6-ReqExecIR"
+   }
+  ]
+ },
+ {
+  "@id": "doc-7",
+  "@type": "Documentation",
+  "body": "La interfaz del robot debe ser intuitiva.",
+  "owner": {
+   "@id": "req-7"
+  }
+ },
+ {
+  "@id": "meta-7-ISO29148-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "title",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l0",
+  "@type": "LiteralString",
+  "value": "Interfaz intuitiva"
+ },
+ {
+  "@id": "meta-7-ISO29148-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "reqType",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l1",
+  "@type": "LiteralString",
+  "value": "USABILITY"
+ },
+ {
+  "@id": "meta-7-ISO29148-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "priority",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l2",
+  "@type": "LiteralString",
+  "value": "LOW"
+ },
+ {
+  "@id": "meta-7-ISO29148-f3",
+  "@type": "ReferenceUsage",
+  "declaredName": "status",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv3",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l3"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l3",
+  "@type": "LiteralString",
+  "value": "APPROVED"
+ },
+ {
+  "@id": "meta-7-ISO29148-f4",
+  "@type": "ReferenceUsage",
+  "declaredName": "verificationMethod",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv4",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l4"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l4",
+  "@type": "LiteralString",
+  "value": "INSPECTION"
+ },
+ {
+  "@id": "meta-7-ISO29148-f5",
+  "@type": "ReferenceUsage",
+  "declaredName": "source",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv5",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l5"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l5",
+  "@type": "LiteralString",
+  "value": "Operarios"
+ },
+ {
+  "@id": "meta-7-ISO29148-f6",
+  "@type": "ReferenceUsage",
+  "declaredName": "owner",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-fv6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-fv6",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-l6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ISO29148-l6",
+  "@type": "LiteralString",
+  "value": "equipo-reqexec"
+ },
+ {
+  "@id": "meta-7-ISO29148",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-7"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ISO29148"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-7-ISO29148-f0"
+   },
+   {
+    "@id": "meta-7-ISO29148-f1"
+   },
+   {
+    "@id": "meta-7-ISO29148-f2"
+   },
+   {
+    "@id": "meta-7-ISO29148-f3"
+   },
+   {
+    "@id": "meta-7-ISO29148-f4"
+   },
+   {
+    "@id": "meta-7-ISO29148-f5"
+   },
+   {
+    "@id": "meta-7-ISO29148-f6"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-f0",
+  "@type": "ReferenceUsage",
+  "declaredName": "pattern",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-fv0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-fv0",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-l0"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-l0",
+  "@type": "LiteralString",
+  "value": "NOT_FORMALIZABLE"
+ },
+ {
+  "@id": "meta-7-ReqExecIR-f1",
+  "@type": "ReferenceUsage",
+  "declaredName": "ears",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-fv1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-fv1",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-l1"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-l1",
+  "@type": "LiteralString",
+  "value": "The robot interface shall be intuitive."
+ },
+ {
+  "@id": "meta-7-ReqExecIR-f2",
+  "@type": "ReferenceUsage",
+  "declaredName": "interpretation",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-fv2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-fv2",
+  "@type": "FeatureValue",
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-l2"
+   }
+  ]
+ },
+ {
+  "@id": "meta-7-ReqExecIR-l2",
+  "@type": "LiteralString",
+  "value": "No se puede expresar con el vocabulario del dominio porque no incluye la interfaz del robot ni una variable o propiedad observable que defina o mida la intuitividad."
+ },
+ {
+  "@id": "meta-7-ReqExecIR",
+  "@type": "MetadataUsage",
+  "owner": {
+   "@id": "req-7"
+  },
+  "metadataDefinition": {
+   "@id": "mdef-ReqExecIR"
+  },
+  "ownedElement": [
+   {
+    "@id": "meta-7-ReqExecIR-f0"
+   },
+   {
+    "@id": "meta-7-ReqExecIR-f1"
+   },
+   {
+    "@id": "meta-7-ReqExecIR-f2"
+   }
+  ]
+ },
+ {
+  "@id": "req-7",
+  "@type": "RequirementUsage",
+  "declaredName": "REQ_UX_001",
+  "declaredShortName": "REQ-UX-001",
+  "documentation": [
+   {
+    "@id": "doc-7"
+   }
+  ],
+  "owner": {
+   "@id": "pkg-0"
+  },
+  "ownedElement": [
+   {
+    "@id": "doc-7"
+   },
+   {
+    "@id": "meta-7-ISO29148"
+   },
+   {
+    "@id": "meta-7-ReqExecIR"
+   }
+  ]
+ }
+]
