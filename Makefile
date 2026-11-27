@@ -64,3 +64,17 @@ quality: ## Métricas de calidad del código (complejidad e índice de mantenibi
 
 .PHONY: check
 check: lint typecheck test trace ## Todo lo que comprueba la CI
+
+# --- documentación y demo ------------------------------------------------------------------
+
+.PHONY: demo
+demo: ## Verifica los requisitos de ejemplo en consola y genera build/report.html
+	$(RUN) reqexec demo
+
+.PHONY: examples
+examples: ## Regenera los ejemplos en todos los formatos, la plantilla, el OWL y el JSON Schema
+	$(RUN) reqexec examples
+
+.PHONY: run
+run: ## Arranca la API y la web en local (http://127.0.0.1:8000)
+	$(RUN) reqexec serve --port $(PORT)
