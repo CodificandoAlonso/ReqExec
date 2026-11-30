@@ -1,0 +1,127 @@
+# Requisitos del perfil hospital-logistics en representación plana (las mismas columnas que la
+# plantilla Excel). Es la fuente de hospital-logistics.xlsx y .reqif (reqexec
+# examples). Todos llegan ya formalizados y aprobados, como saldrían de la herramienta
+# corporativa tras la revisión: no necesitan LLM.
+#
+# expected: veredicto esperado (oráculo de las pruebas).
+# Conflictos del conjunto (política 'source'):
+#   - Con todos: HOS-001 + HOS-002 + HOS-007. El verificador del núcleo aplica la cota de pasos
+#     al plan CONJUNTO de todas las misiones (14 acciones > 8). Es la semántica actual del
+#     núcleo y se respeta a propósito; ver «Limitaciones» en el README.
+#   - Sin HOS-007: HOS-001 + HOS-002 + HOS-005 + HOS-006 (las dos misiones juntas gastan 8
+#     tramos; sin cargar no se puede mantener la batería >= 40 %).
+
+- id: HOS-001
+  text: El robot debe poder entregar el kit de medicación en la planta A con el código de barras verificado.
+  title: Entrega de medicación
+  type: FUNCTIONAL
+  priority: CRITICAL
+  status: APPROVED
+  verification_method: ANALYSIS
+  source: Servicio de Farmacia
+  pattern: CAPABILITY
+  ears: The tug shall be able to deliver the medication kit to ward A after its barcode has been checked.
+  goal: located(medkit) = ward_a; scanned(medkit)
+  expected: SATISFIED
+
+- id: HOS-002
+  text: El robot debe poder llevar la muestra de la planta B al laboratorio, sellada.
+  title: Transporte de muestras
+  type: FUNCTIONAL
+  priority: HIGH
+  status: APPROVED
+  verification_method: ANALYSIS
+  source: Laboratorio
+  pattern: CAPABILITY
+  ears: The tug shall be able to transport sample 1 to the laboratory once it has been sealed.
+  goal: located(sample1) = lab; sealed(sample1)
+  expected: SATISFIED
+
+- id: HOS-003
+  text: El robot nunca debe entrar en la UCI mientras esté activo el aislamiento.
+  title: Aislamiento de la UCI
+  type: SAFETY
+  priority: CRITICAL
+  status: APPROVED
+  verification_method: ANALYSIS
+  source: Medicina Preventiva
+  pattern: SAFETY
+  ears: If the ICU isolation is active, then the tug shall not enter the ICU.
+  forbidden: robot_at = icu
+  expected: SATISFIED
+
+- id: HOS-004
+  text: No se entrega medicación sin verificar su código de barras.
+  title: Medicación verificada
+  type: SAFETY
+  priority: CRITICAL
+  status: APPROVED
+  verification_method: ANALYSIS
+  source: Servicio de Farmacia
+  pattern: SAFETY
+  ears: The tug shall not unload the medication kit at ward A unless its barcode has been checked.
+  forbidden: located(medkit) = ward_a; not scanned(medkit)
+  interpretation: Estado prohibido = kit en la planta A sin escanear. Nada en el dominio lo impide.
+  expected: VIOLATED
+
+- id: HOS-005
+  text: Durante el transporte de muestras la batería no debe bajar del 40 %.
+  title: Reserva de batería
+  type: OPERATIONAL
+  priority: MEDIUM
+  status: APPROVED
+  verification_method: ANALYSIS
+  parent: HOS-002
+  pattern: STATE_INVARIANT
+  mission: HOS-002
+  invariant: battery >= 40
+  expected: SATISFIED
+
+- id: HOS-006
+  text: No se puede cargar la batería durante el transporte de muestras.
+  title: Sin carga en ruta
+  type: OPERATIONAL
+  priority: MEDIUM
+  status: APPROVED
+  verification_method: ANALYSIS
+  parent: HOS-002
+  pattern: ACTION_PROHIBITION
+  mission: HOS-002
+  action: dock_charge
+  expected: SATISFIED
+
+- id: HOS-007
+  text: La entrega de medicación debe completarse en como máximo 8 acciones.
+  title: Entrega ágil
+  type: PERFORMANCE
+  priority: MEDIUM
+  status: APPROVED
+  verification_method: ANALYSIS
+  parent: HOS-001
+  pattern: STEP_BOUND
+  mission: HOS-001
+  max_steps: 8
+  expected: SATISFIED
+
+- id: HOS-008
+  text: El robot debe ser silencioso durante el turno de noche.
+  title: Silencio nocturno
+  type: USABILITY
+  priority: LOW
+  status: APPROVED
+  verification_method: TEST
+  pattern: NOT_FORMALIZABLE
+  interpretation: El ruido no es una variable del dominio; se verifica por ensayo, no por planificación.
+  expected: NOT_FORMALIZABLE
+
+- id: HOS-009
+  text: El robot debe poder llevar el kit de medicación a la UCI.
+  title: Entrega en UCI (borrador)
+  type: FUNCTIONAL
+  priority: LOW
+  status: DRAFT
+  source: Supervisión de enfermería
+  pattern: CAPABILITY
+  goal: located(medkit) = icu
+  interpretation: En borrador. Con la política 'source' no se aprueba ni se verifica.
+  expected: UNREACHABLE

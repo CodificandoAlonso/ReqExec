@@ -1,0 +1,88 @@
+# Perfil hospital-logistics: segundo dominio sobre el MISMO núcleo, sin una línea de código.
+#
+# Un robot tractor (tug) de un hospital lleva un kit de medicación de farmacia a la planta A
+# (antes debe escanearse su código de barras en el mostrador de farmacia) y una muestra de la
+# planta B al laboratorio (antes debe sellarse en la propia planta). La UCI es zona restringida
+# con aislamiento activo; hay un atajo planta A -> UCI -> laboratorio.
+#
+# Demuestra que el núcleo es universal: otro vocabulario (drive, load, scan, seal…), otra
+# topología, dos capacidades distintas y otro escenario, verificados con el mismo PDDL núcleo,
+# el mismo compilador y el mismo verificador.
+
+name: hospital-logistics
+extends: reqexec-core
+description: >-
+  Robot tractor hospitalario. Kit de medicación MEDKIT: farmacia -> planta A, escaneado antes de
+  la entrega. Muestra SAMPLE1: planta B -> laboratorio, sellada antes del transporte. La UCI está
+  restringida (aislamiento activo). Batería en 11 escalones de 10 %; cada tramo consume uno.
+
+classes:
+  HospitalTug: { subclass_of: Agent, description: Robot tractor autónomo de logística hospitalaria. }
+  ClinicalArea: { subclass_of: Location, description: Área clínica o de servicio. }
+  IsolationArea: { subclass_of: ClinicalArea, description: Área con aislamiento (acceso restringido). }
+  MedicationKit: { subclass_of: Item, description: Kit de medicación dispensado por farmacia. }
+  BioSample: { subclass_of: Item, description: Muestra biológica para análisis. }
+  BarcodeCheck: { subclass_of: Capability, description: Verificación de código de barras (trazabilidad del fármaco). }
+  Sealing: { subclass_of: Capability, description: Sellado de bioseguridad de la muestra. }
+
+individuals:
+  tug: { class: HospitalTug, description: Robot tractor. }
+  depot: { class: ClinicalArea, description: Almacén con estación de carga. }
+  corridor: { class: ClinicalArea, description: Pasillo central. }
+  pharmacy: { class: ClinicalArea, description: Farmacia con mostrador de escaneo. }
+  ward_a: { class: ClinicalArea, description: Planta A (destino del kit). }
+  ward_b: { class: ClinicalArea, description: "Planta B (origen de la muestra, puesto de sellado)." }
+  lab: { class: ClinicalArea, description: Laboratorio de análisis clínicos. }
+  icu: { class: IsolationArea, description: UCI; atajo entre la planta A y el laboratorio. }
+  medkit: { class: MedicationKit, description: Kit de medicación para la planta A. }
+  sample1: { class: BioSample, description: Muestra de la planta B para el laboratorio. }
+  barcode_check: { class: BarcodeCheck, description: Escaneo del código de barras. }
+  sealing: { class: Sealing, description: Sellado de la muestra. }
+
+resource:
+  property: energy_level
+  levels: { e0: 0, e1: 10, e2: 20, e3: 30, e4: 40, e5: 50, e6: 60, e7: 70, e8: 80, e9: 90, e10: 100 }
+
+vocabulary:
+  variables:
+    robot_at: { core: agent_location, of: tug, description: Ubicación del robot (value = área). }
+    located: { core: item_location, description: "Ubicación de un objeto (of = objeto, value = área)." }
+    carrying: { core: holding, of: tug, description: Objeto que lleva el robot (value = objeto). }
+    unloaded: { core: agent_free, of: tug, description: El robot no lleva nada (value = true). }
+    scanned:
+      core: capability_done
+      bind: { capability: barcode_check }
+      description: El código de barras del objeto se ha verificado (of = objeto).
+    sealed:
+      core: capability_done
+      bind: { capability: sealing }
+      description: El objeto está sellado (of = objeto).
+  invariant_variables:
+    battery: { core: energy_level, of: tug, description: Batería del robot en %. }
+  actions:
+    drive: { core: navigate, description: Desplazarse a un área conectada y accesible. }
+    dock_charge: { core: recharge, description: Cargar un escalón en el almacén. }
+    load: { core: pick, description: Cargar un objeto. }
+    unload: { core: place, description: Descargar el objeto. }
+    scan: { core: perform, bind: { capability: barcode_check }, description: Escanear el código de barras. }
+    seal: { core: perform, bind: { capability: sealing }, description: Sellar la muestra. }
+
+scenario:
+  agents:
+    tug: { at: depot, level: e10, free: true }
+  items:
+    medkit: { at: pharmacy, pending: [barcode_check] }
+    sample1: { at: ward_b, pending: [sealing] }
+  connections:
+    - [depot, corridor]
+    - [corridor, pharmacy]
+    - [corridor, ward_a]
+    - [corridor, ward_b]
+    - [corridor, lab]
+    - [ward_a, icu]
+    - [icu, lab]
+  rechargers: [depot]
+  offers: { pharmacy: [barcode_check], ward_b: [sealing] }
+  restricted: [icu]
+  guard_open: [icu]          # aislamiento activo
+  enabled: [recharge, barcode_check, sealing]
