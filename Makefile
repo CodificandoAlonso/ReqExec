@@ -77,6 +77,17 @@ demo-hospital: ## Segundo dominio (perfil hospital) desde Excel, con informe y b
 	$(RUN) reqexec verify examples/hospital-logistics/requirements.xlsx --profile hospital-logistics \
 	    --report build/hospital.html --library build/requirements.db
 
+.PHONY: demo-live
+demo-live: ## Tercer dominio desde documentos: el LLM propone el perfil y formaliza (LLM real)
+	@mkdir -p build/warehouse
+	$(RUN) reqexec propose-profile --name warehouse --requirements examples/warehouse/requirements.reqif \
+	    --system examples/warehouse/descripcion.md \
+	    --docs examples/warehouse/normas-almacen.pdf examples/warehouse/procedimiento-precintado.docx \
+	    -o build/warehouse/profile.yaml
+	REQEXEC_LLM_RECORD=1 REQEXEC_LLM_CACHE=build/warehouse/llm-cache.yaml \
+	    $(RUN) reqexec verify examples/warehouse/requirements.reqif --profile build/warehouse/profile.yaml \
+	    --policy all --report build/warehouse.html
+
 .PHONY: examples
 examples: ## Regenera los ejemplos en todos los formatos, la plantilla, el OWL y el JSON Schema
 	$(RUN) reqexec examples
