@@ -71,6 +71,12 @@ check: lint typecheck test trace ## Todo lo que comprueba la CI
 demo: ## Verifica los requisitos de ejemplo en consola y genera build/report.html
 	$(RUN) reqexec demo
 
+.PHONY: demo-hospital
+demo-hospital: ## Segundo dominio (perfil hospital) desde Excel, con informe y biblioteca
+	@mkdir -p build
+	$(RUN) reqexec verify examples/hospital-logistics/requirements.xlsx --profile hospital-logistics \
+	    --report build/hospital.html --library build/requirements.db
+
 .PHONY: examples
 examples: ## Regenera los ejemplos en todos los formatos, la plantilla, el OWL y el JSON Schema
 	$(RUN) reqexec examples
