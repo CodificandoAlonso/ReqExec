@@ -17,3 +17,5 @@ trazabilidad. Para añadir una, copia la más parecida y usa el siguiente númer
 | [009](ADR-009-repositorios-estandar-y-aprobacion.md) | Repositorios estándar (SysML v2 API, OSLC RM, biblioteca SQLite) y política de aprobación |
 | [010](ADR-010-dominio-universal.md) | Dominio universal: núcleo ontológico + perfiles declarativos |
 | [011](ADR-011-propuesta-de-perfil-por-llm.md) | El LLM propone un borrador de perfil; una persona lo revisa |
+| [012](ADR-012-un-solo-dominio.md) | Un solo dominio: núcleo universal + perfiles |
+| [013](ADR-013-un-diseno-por-perfil.md) | Un diseño por perfil y una web organizada por proyectos |

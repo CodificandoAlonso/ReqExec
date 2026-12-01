@@ -67,6 +67,12 @@ check: lint typecheck test trace ## Todo lo que comprueba la CI
 
 # --- documentación y demo ------------------------------------------------------------------
 
+.PHONY: docs
+docs: trace quality ## Genera la documentación en build/docs
+	$(RUN) python -c "import json; from reqexec.api import app; print(json.dumps(app.openapi(), indent=2, ensure_ascii=False))" > build/docs/openapi.json
+	REQEXEC_LLM_PROVIDER=replay REQEXEC_LLM_RECORD= $(RUN) reqexec verify --report build/docs/informe-demo.html > build/docs/demo.txt
+	@echo "Documentación generada en build/docs/"
+
 .PHONY: demo
 demo: ## Verifica los requisitos de ejemplo en consola y genera build/report.html
 	$(RUN) reqexec demo
