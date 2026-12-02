@@ -94,6 +94,26 @@ demo-live: ## Tercer dominio desde documentos: el LLM propone el perfil y formal
 	    $(RUN) reqexec verify examples/warehouse/requirements.reqif --profile build/warehouse/profile.yaml \
 	    --policy all --report build/warehouse.html
 
+SYSML_API ?= http://127.0.0.1:9000
+
+.PHONY: sysml-api
+sysml-api: ## Arranca el repositorio SysML v2 de referencia (Pilot Implementation, Docker)
+	docker compose -f compose.sysml-api.yml up -d
+	@echo "Esperando a la SysML v2 API en $(SYSML_API)…"
+	@for i in $$(seq 1 90); do curl -fs $(SYSML_API)/projects >/dev/null && exit 0; sleep 2; done; \
+	    echo "La SysML v2 API no responde"; exit 1
+
+.PHONY: demo-sysml
+demo-sysml: sysml-api ## Publica la demo en el repositorio SysML v2 y la verifica leyendo de él
+	@mkdir -p build
+	uri=$$($(RUN) reqexec publish examples/amr-cell/requirements.sysml $(SYSML_API) \
+	    --name AmrCellRequirements) && echo "Origen: $$uri" && \
+	    $(RUN) reqexec verify "$$uri" --no-llm --report build/sysml-api.html
+
+.PHONY: sysml-api-stop
+sysml-api-stop: ## Para el repositorio SysML v2 (y borra sus datos)
+	docker compose -f compose.sysml-api.yml down
+
 .PHONY: examples
 examples: ## Regenera los ejemplos en todos los formatos, la plantilla, el OWL y el JSON Schema
 	$(RUN) reqexec examples

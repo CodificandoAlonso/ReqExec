@@ -1,0 +1,26 @@
+# Repositorio SysML v2 de referencia para la demo: la Pilot Implementation de la
+# Systems Modeling API & Services (OMG) con su PostgreSQL. Lo arranca `make sysml-api`.
+# La base de datos se crea vacía en cada arranque (hibernate create-drop).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sysml2
+      POSTGRES_PASSWORD: mysecretpassword
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sysml2"]
+      interval: 2s
+      retries: 30
+
+  api:
+    # Imagen de la comunidad con la Pilot Implementation oficial
+    # (github.com/Systems-Modeling/SysML-v2-API-Services), fijada por commit.
+    image: mbsemashup/sysmlv2-api.pilotimpl:244c221abe2adead06f37e62237766b5c33623b3
+    environment:
+      JDBC_URL: jdbc:postgresql://db:5432/sysml2
+      HIBERNATE_SHOW_SQL: "false"
+    ports:
+      - "127.0.0.1:${SYSML_API_PORT:-9000}:9000"
+    depends_on:
+      db:
+        condition: service_healthy
