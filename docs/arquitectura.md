@@ -82,6 +82,163 @@ el LLM propone solo lo que falta y se fusiona con el perfil existente. Se usa co
 `PUT /api/profile`, que abre un espacio de trabajo vacío: los requisitos de otro dominio usan otro
 vocabulario y no se podrían verificar. Si el núcleo no basta para un dominio, se amplía el núcleo (ADR-012).
 
+## Importación, formatos y dominio universal
+
+```mermaid
+flowchart LR
+  subgraph Origenes["Orígenes (sources/)"]
+    X[Excel / CSV] --> C
+    R[ReqIF 1.2] --> C
+    S[SysML v2 textual] --> C
+    A[SysML v2 API & Services] --> C
+    O[OSLC RM 2.0] --> C
+    L[(Biblioteca SQLite)] --> C
+  end
+  C["RequirementRecord<br/>(ISO/IEC/IEEE 29148 + IR)"] --> B["bridge.import_records<br/>política de aprobación"]
+  B -->|trae IR| W
+  B -->|solo texto| F[Formalizador LLM / replay] --> W
+  W["Workspace<br/>(perfil activo)"] --> V["Verifier"]
+  subgraph Dominio["Dominio universal (ontology/ + domains/)"]
+    K["core.yaml + core-v1.pddl"] --> U[UniversalDomain]
+    P["domains/*/profile.yaml"] --> U
+  end
+  U --> V --> PL[unified-planning + Fast Downward] --> E[Veredicto + plan validado]
+  E --> L
+  C --> EX["Exportar: xlsx, csv, reqif, sysml, rdf, db"]
+```
+
+Principios (las reglas del núcleo de `CLAUDE.md`):
+
+- El LLM **solo** produce IR; si el requisito ya trae parte formal, ni siquiera se llama.
+- Nada se verifica sin aprobación; la aprobación heredada del origen es una política
+  explícita (sección 7).
+- Mismo input → mismo veredicto: el problema PDDL se construye de forma determinista a partir
+  de la IR aprobada, el núcleo y el perfil.
+
+## Formatos estándar de requisitos
+
+### Modelo canónico
+
+`RequirementRecord` (`canonical.py`, JSON Schema en `src/reqexec/data/schema/`):
+
+| Campo | Origen normativo | Notas |
+|---|---|---|
+| `id`, `text` | ISO/IEC/IEEE 29148 (identificación única, enunciado) | `id` sin espacios; duplicados = error |
+| `title`, `type`, `priority`, `status`, `verification_method`, `rationale`, `source`, `owner` | Atributos de requisito de ISO/IEC/IEEE 29148 | Enumerados con sinónimos ES/EN («Aprobado», «approved», «In review»…) |
+| `links` | Trazabilidad (29148) | `DERIVES_FROM` (padre), `CONSTRAINS` (misión), `REFINES` |
+| `tags`, `attributes` | — | Lo desconocido se conserva: ida y vuelta sin pérdidas |
+| `formal` | IR de ReqExec | Patrón, EARS, misión, condiciones, invariante, acción, cota |
+| `provenance` | — | Formato, URI, id nativo, revisión. No cuenta para el hash |
+
+`content_hash()` (SHA-256 del contenido canónico) es la base del versionado de la biblioteca.
+
+### Notación de condiciones
+
+La parte formal se escribe igual en una celda de Excel, un atributo ReqIF o un metadato SysML:
+
+```text
+part_location(p1) = s2; inspected(p1)        conjunción («;», «and» o salto de línea)
+position = z1 and not inspected(p1)          «not» = valor false
+battery >= 60                                invariante (>=, >, <=, <; admite «%»)
+```
+
+### Excel / CSV
+
+Plantilla: `src/reqexec/data/templates/requirements-template.xlsx` (o `reqexec template`).
+
+- Hoja `Requirements` (también `Requisitos`; si no, la primera). La cabecera se busca en las
+  10 primeras filas, así que se puede poner un título encima.
+- Columnas: `ID`, `Text`, `Title`, `Type`, `Priority`, `Status`, `Verification Method`,
+  `Rationale`, `Source`, `Owner`, `Parent`, `Tags`, `Pattern`, `EARS`, `Mission`, `Goal`,
+  `Forbidden`, `Invariant`, `Action`, `Max Steps`, `Interpretation`. Se aceptan alias en
+  español (`Identificador`, `Enunciado`, `Estado`, `Patrón`, `Meta`, `Método de
+  verificación`…). Las columnas desconocidas van a `attributes`.
+- Listas desplegables en los enumerados, cabecera fija y filtro; hoja `Help` con la ayuda de
+  cada columna y el vocabulario del perfil.
+- CSV: UTF-8 (con o sin BOM), separador `,` `;` o tabulador detectado automáticamente.
+- Los errores citan la fila real de Excel (`amr.xlsx, fila 7: condición mal formada…`).
+
+### ReqIF 1.2
+
+| Campo | Atributo ReqIF (`LONG-NAME`) |
+|---|---|
+| id / text / title / type | `ReqIF.ForeignID` / `ReqIF.Text` (XHTML) / `ReqIF.Name` / `ReqIF.Category` |
+| resto de 29148 | `ISO29148.Priority`, `ISO29148.Status`, `ISO29148.VerificationMethod`… |
+| parte formal | `ReqExec.Pattern`, `ReqExec.Goal`, `ReqExec.Mission`… |
+| padre / misión | `SPEC-RELATION` de tipo `DerivesFrom` / `Constrains` |
+
+Al importar se aceptan también nombres de DOORS (`Object Text`, `Object Heading`, `Absolute
+Number`), enumeraciones, XHTML con párrafos y negritas, relaciones cuyo tipo contenga
+«deriv», «parent» o «refine», `.reqifz`, y se omiten los objetos sin enunciado (títulos de
+capítulo). El orden es el de la jerarquía `SPEC-HIERARCHY`.
+
+### SysML v2 textual
+
+```sysml
+package AmrCellRequirements {
+    private import ReqExecLibrary::*;
+    requirement <'REQ-OP-005'> REQ_OP_005 {
+        doc /* La batería debe mantenerse por encima del 60 %. */
+        @ISO29148 { status = "APPROVED"; priority = "MEDIUM"; parent = "REQ-OP-001"; }
+        @ReqExecIR { pattern = "STATE_INVARIANT"; mission = "REQ-OP-001"; invariant = "battery >= 60"; }
+    }
+}
+```
+
+- El *short name* (`<'REQ-OP-005'>`) es el `reqId` de SysML v2; el `doc`, el enunciado.
+- `ReqExecLibrary.sysml` (`src/reqexec/data/sysml/`) declara los `metadata def ISO29148` y `ReqExecIR`.
+- El lector admite `requirement` y `requirement def`, `@X {…}` y `metadata X {…}`,
+  `ref :>> x = …`, requisitos anidados (el exterior es el padre), `subject`, comentarios y
+  notas, e ignora con seguridad el resto (partes, restricciones, acciones…).
+
+## Repositorios: SysML v2 API, OSLC RM y biblioteca
+
+Cualquier origen se abre con una URI (`src/reqexec/sources/__init__.py`):
+
+| URI | Origen |
+|---|---|
+| `*.xlsx`, `*.csv`, `*.reqif`, `*.reqifz`, `*.sysml` (varios con `,`) | Ficheros |
+| `*.json` | Volcado de elementos de la SysML v2 API |
+| `*.rdf` | Respuesta OSLC RM guardada |
+| `sysmlv2+https://host/api?project=P[&branch=main][&commit=C]` | Servidor SysML v2 API & Services |
+| `oslc+https://host/rm/query?where=<oslc.where>[&otros]` | *Query Capability* OSLC RM 2.0 |
+| `sqlite:///ruta.db[?baseline=B1]` o `*.db` | Biblioteca local |
+| `<nombre>:…` | Plugin registrado en el *entry point* `reqexec.sources` |
+
+**SysML v2 API & Services.** Proyecto → rama por defecto (o `branch`) → *commit* cabeza →
+`GET …/commits/{c}/elements?page[size]=500`, siguiendo `Link: <…>; rel="next"`. Toma
+`RequirementUsage`/`RequirementDefinition`: `reqId`/`declaredShortName`, `text` o la
+`Documentation`, metadatos `ISO29148`/`ReqExecIR` (resolviendo `MetadataUsage` →
+característica → `Literal*`) y el padre por propiedad (`owner`). Token:
+`REQEXEC_SYSML_API_TOKEN` (cabecera `Bearer`) y espera `REQEXEC_SYSML_API_TIMEOUT` (60 s).
+También escribe: `reqexec publish` crea un proyecto y sube los requisitos en un *commit*
+(`POST /projects`, `POST /projects/{p}/commits` con un `DataVersion` por elemento e
+identificadores UUID). Probado contra la *Pilot Implementation* de la OMG en Docker
+(`make demo-sysml`, `compose.sysml-api.yml`): los requisitos vuelven del servidor sin pérdida
+y dan los veredictos del oráculo. La API no garantiza el orden de los elementos, así que los
+requisitos leídos de un servidor se ordenan por identificador. El servidor público de pruebas responde pero es
+demasiado lento para la demo (más de un minuto por página de 10 elementos).
+
+**OSLC RM 2.0.** `GET {query}?oslc.select=*&oslc.paging=true&oslc.where=…` con
+`Accept: application/rdf+xml` y `OSLC-Core-Version: 2.0`; sigue `oslc:nextPage`. Lee
+`oslc_rm:Requirement` (o `rdf:Description` tipado), `dcterms:identifier/title/description`
+(incluido XHTML `parseType="Literal"`), `oslc_rm:decomposes` como padre (resuelto entre
+páginas) y propiedades `rx:` (`https://w3id.org/reqexec/ns#`) para atributos y parte formal.
+Credenciales: `REQEXEC_OSLC_TOKEN` o `REQEXEC_OSLC_USER` + `REQEXEC_OSLC_PASSWORD`.
+
+**Biblioteca SQLite** (`src/reqexec/data/sql/library.sql`, SQL portable a PostgreSQL):
+
+| Tabla | Contenido |
+|---|---|
+| `requirement` | Identidad estable y orden de alta |
+| `requirement_version` | Revisiones inmutables (JSON canónico + hash + columnas consultables) |
+| `baseline`, `baseline_item` | Líneas base inmutables con nombre |
+| `trace_link` | Enlaces de trazabilidad de la última revisión |
+| `verification_result` | Veredictos ligados a revisión y dominio |
+
+`put` es idempotente (mismo hash → no crea revisión); `create_baseline` congela la última
+revisión de cada requisito y no se puede repetir; `save_results` guarda la evidencia.
+
 ## Dominio universal
 
 ### Núcleo (`src/reqexec/ontology/core.yaml` + `core-v1.pddl`)
@@ -158,6 +315,18 @@ La comprobación de la IR también es **tipada**: `part_location(amr) = s1` se r
 - `domains/hospital-logistics`: robot tractor de hospital, otro vocabulario (`drive`, `load`,
   `scan`, `seal`…), dos capacidades, jerarquía de clases de dos niveles, UCI restringida y 9
   requisitos con oráculo propio (`examples/hospital-logistics/requirements.yaml`).
+
+## Aprobación al importar
+
+| Política | Qué se aprueba | Uso |
+|---|---|---|
+| `never` | Nada: todo queda pendiente en ReqExec | Por defecto en la API y en Python |
+| `source` | Lo que está `APPROVED`/`BASELINED` en el origen **y** trae su parte formal | Por defecto en la CLI |
+| `all` | Todo | Solo demos y pruebas |
+
+Lo formalizado por el LLM durante la importación **nunca** se aprueba solo. Los registros
+`REJECTED`/`DEPRECATED` no se importan. Los avisos de vocabulario (objeto desconocido, tipo
+incorrecto) se devuelven en el informe de importación.
 
 ## Decisiones de diseño
 

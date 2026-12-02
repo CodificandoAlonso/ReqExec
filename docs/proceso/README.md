@@ -22,8 +22,8 @@ semanas (entrega y defensa el 10 de diciembre de 2026).
 |---|---|---|---|
 | [Sprint 1 · Planificación y diseño](sprint-1.md) | 22 oct – 4 nov | OE1, OE2 | Cerrado |
 | [Sprint 2 · Núcleo verificable](sprint-2.md) | 5 – 18 nov | OE3 | Cerrado |
-| Sprint 3 · Integración y estándares | 19 nov – 2 dic | OE3, OE4 | En curso |
-| Sprint 4 · Pruebas, calidad y cierre | 3 – 8 dic | OE4, OE5 | Planificado |
+| [Sprint 3 · Integración y estándares](sprint-3.md) | 19 nov – 2 dic | OE3, OE4 | Cerrado |
+| Sprint 4 · Pruebas, calidad y cierre | 3 – 8 dic | OE4, OE5 | En curso |
 
 ## Roles
 
