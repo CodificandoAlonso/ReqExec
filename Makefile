@@ -101,3 +101,44 @@ examples: ## Regenera los ejemplos en todos los formatos, la plantilla, el OWL y
 .PHONY: run
 run: ## Arranca la API y la web en local (http://127.0.0.1:8000)
 	$(RUN) reqexec serve --port $(PORT)
+
+# --- despliegue ----------------------------------------------------------------------------
+
+.PHONY: docker-build
+docker-build: ## Construye la imagen Docker
+	docker build -t $(IMAGE) .
+
+.PHONY: deploy
+deploy: ## Despliega la imagen en un contenedor (http://localhost:8000)
+	-docker rm -f $(NAME) >/dev/null 2>&1
+	docker run -d --name $(NAME) -p $(PORT):8000 --env-file <(env | grep -E '^(REQEXEC_|GH_TOKEN=|GITHUB_TOKEN=|COPILOT_GITHUB_TOKEN=)' | grep -v '^REQEXEC_LLM_RECORD=' || true) $(IMAGE)
+
+.PHONY: smoke
+smoke: ## Comprueba que el contenedor responde y verifica la demo a través de la API
+	@for i in $$(seq 1 30); do curl -fs http://localhost:$(PORT)/api/health >/dev/null && break; sleep 1; done
+	curl -fs http://localhost:$(PORT)/api/health
+	@echo
+	curl -fs -X POST http://localhost:$(PORT)/api/demo >/dev/null
+	curl -fs -X POST http://localhost:$(PORT)/api/consistency | tee /dev/stderr | grep -q '"consistent":false'
+	@echo
+	@echo "Desplegado: http://localhost:$(PORT)"
+
+.PHONY: stop
+stop: ## Para el contenedor
+	docker rm -f $(NAME)
+
+.PHONY: all
+all: install check docs docker-build deploy smoke ## Construye, prueba, documenta, despliega y ejecuta
+
+# --- entrega -------------------------------------------------------------------------------
+
+.PHONY: package
+package: ## Empaqueta el repositorio en dist/$(GRUPO).tgz para Aula Global
+	@mkdir -p dist
+	tar --exclude=.venv --exclude=build --exclude=dist --exclude='__pycache__' \
+	    --exclude='.*_cache' -czf dist/$(GRUPO).tgz .
+	@echo "Entrega: dist/$(GRUPO).tgz"
+
+.PHONY: clean
+clean: ## Borra las salidas generadas
+	rm -rf build dist .coverage coverage.xml .pytest_cache .mypy_cache .ruff_cache
