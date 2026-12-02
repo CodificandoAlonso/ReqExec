@@ -1,4 +1,5 @@
-# Integración continua: lint, tipos, pruebas con cobertura y trazabilidad.
+# Integración continua: comprobaciones, documentación, despliegue en una máquina limpia y,
+# en main, publicación de la imagen en GHCR.
 name: CI
 
 on:
@@ -19,3 +20,35 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: make install
       - run: make check
+      - run: make docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: |
+            build/docs
+            coverage.xml
+
+  all:
+    name: all (make all en una máquina limpia)
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: make all
+      - if: always()
+        run: docker logs reqexec || true
+      # Entrega continua: la imagen que ha pasado make all (smoke incluido) se publica en GHCR
+      # en cada push a main. Las versiones (:vX.Y.Z y :latest) las publica release.yml.
+      - name: Imagen Docker en GHCR (:main y :sha)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for tag in main "sha-${GITHUB_SHA::7}"; do
+            docker tag reqexec:local "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
