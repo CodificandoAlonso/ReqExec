@@ -166,6 +166,12 @@ make run
 
 La primera llamada descarga el *runtime* del SDK (unos 150 MB); la imagen Docker ya lo trae.
 
+## Estado
+
+El estado de cada requisito está en [`docs/requisitos.md`](docs/requisitos.md) y lo que queda
+por hacer en [`docs/ROADMAP.md`](docs/ROADMAP.md). La CI de `main` ejecuta
+`make check` y `make all` en cada cambio.
+
 ## Estructura
 
 ```
