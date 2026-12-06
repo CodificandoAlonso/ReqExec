@@ -29,8 +29,8 @@ y documentación versionada con trazabilidad Requisitos ↔ ADR ↔ Componentes 
   un arnés de agentes porque no llevaba a un producto (ADR-007). **No añadas** workflows, scripts de
   proceso, carpetas vacías "para más adelante", capas de abstracción ni dependencias sin
   hablarlo con el equipo.
-- **Qué hacer:** `docs/ROADMAP.md` es la lista de tareas. Coge una, apúntate y bórrala al
-  terminar.
+- **Qué hacer:** las tareas son las historias del planificador de sprints; cada una tiene
+  responsable, rama y fechas.
 
 ## Puesta en marcha
 
@@ -80,7 +80,7 @@ Todo funciona sin red: el LLM está en modo `replay` (respuestas grabadas) salvo
 | `Makefile`, `Dockerfile`, `.github/workflows/` | Comando único, imagen y CI/CD (`ci.yml`, que también publica la web, y `release.yml`) |
 | `presentacion/` | Presentación de la defensa en LaTeX (`ReqExec.tex`, plantilla UC3M en el submódulo `plantillas/`; `make slides`) y guion de la demo |
 | `mkdocs.yml`, `docs/index.md` | Web de la documentación (MkDocs Material); la portada explica cómo desplegar |
-| `docs/` | `requisitos.md`, `arquitectura.md`, `adr/`, `ROADMAP.md`, `proceso/`, `archivo/` |
+| `docs/` | `requisitos.md`, `arquitectura.md`, `adr/`, `proceso/`, `archivo/` |
 
 ## Reglas del núcleo (no las rompas)
 
