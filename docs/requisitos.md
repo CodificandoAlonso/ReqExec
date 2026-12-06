@@ -42,4 +42,4 @@ La matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas se genera con `make doc
 | RNF-03 | Todo el sistema (pruebas, CI y demo) funciona sin red con respuestas grabadas del LLM (modo replay). | Pruebas del modo replay | Hecho |
 | RNF-04 | `make all` construye, prueba, documenta, despliega y arranca el sistema en una máquina limpia con Docker, make, git y uv. | CI: job `all` | Hecho |
 | RNF-05 | La cobertura de líneas es de al menos el 80 % y el código pasa ruff y mypy sin errores. | CI: job `check` | Hecho |
-| RNF-06 | La verificación de cada requisito de la demo tarda menos de 10 s. | Prueba de rendimiento | Pendiente |
+| RNF-06 | La verificación de cada requisito de la demo tarda menos de 10 s. | Prueba de rendimiento | Hecho |
