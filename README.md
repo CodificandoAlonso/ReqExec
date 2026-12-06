@@ -170,7 +170,7 @@ La primera llamada descarga el *runtime* del SDK (unos 150 MB); la imagen Docker
 ## Estado
 
 El estado de cada requisito está en [`docs/requisitos.md`](docs/requisitos.md) y lo que queda
-por hacer en [`docs/ROADMAP.md`](docs/ROADMAP.md). La CI de `main` ejecuta
+por hacer en el [planificador de sprints](https://github.com/users/CodificandoAlonso/projects/3). La CI de `main` ejecuta
 `make check` y `make all` en cada cambio.
 
 ## Estructura
@@ -203,7 +203,6 @@ Publicada en **<https://codificandoalonso.github.io/ReqExec/>** (se regenera en 
   (LaTeX, `make slides`).
 - [Requisitos del sistema](docs/requisitos.md) y [arquitectura](docs/arquitectura.md)
 - [Decisiones de arquitectura (ADR)](docs/adr/README.md)
-- [Hoja de ruta: qué queda por hacer](docs/ROADMAP.md)
 - [Proceso Scrum](docs/proceso/README.md)
 - Generada con `make docs` en `build/docs/`: matriz de trazabilidad, métricas de calidad,
   OpenAPI e informe de la demo.
