@@ -1,0 +1,61 @@
+# Web de la documentación (make site; la publica .github/workflows/pages.yml en GitHub Pages).
+site_name: ReqExec
+site_description: Requisitos en lenguaje natural verificados con un planificador PDDL
+site_url: https://codificandoalonso.github.io/ReqExec/
+repo_url: https://github.com/CodificandoAlonso/ReqExec
+edit_uri: edit/main/docs/
+docs_dir: docs
+exclude_docs: |
+  archivo/
+  enunciado/
+
+theme:
+  name: material
+  language: es
+  features: [navigation.tabs, navigation.top, content.code.copy, content.tabs.link, search.highlight]
+  palette:
+    - scheme: default
+      toggle: { icon: material/weather-night, name: Modo oscuro }
+    - scheme: slate
+      toggle: { icon: material/weather-sunny, name: Modo claro }
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.tabbed: { alternate_style: true }
+  - pymdownx.superfences:
+      custom_fences:
+        - { name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+
+nav:
+  - Inicio: index.md
+  - Planteamiento: 00-planteamiento.md
+  - Requisitos: requisitos.md
+  - Arquitectura: arquitectura.md
+  - Decisiones (ADR):
+      - adr/README.md
+      - adr/ADR-001-llm-traduce-planificador-decide.md
+      - adr/ADR-002-pddl-y-unified-planning.md
+      - adr/ADR-003-copilot-sdk-byok-y-replay.md
+      - adr/ADR-004-aprobacion-humana-de-la-ir.md
+      - adr/ADR-005-monolito-python-fastapi.md
+      - adr/ADR-006-proceso-y-devops.md
+      - adr/ADR-007-simplificacion-del-plan-inicial.md
+      - adr/ADR-008-modelo-canonico-y-formatos-estandar.md
+      - adr/ADR-009-repositorios-estandar-y-aprobacion.md
+      - adr/ADR-010-dominio-universal.md
+      - adr/ADR-011-propuesta-de-perfil-por-llm.md
+      - adr/ADR-012-un-solo-dominio.md
+      - adr/ADR-013-un-diseno-por-perfil.md
+  - Proceso:
+      - proceso/README.md
+      - proceso/sprint-1.md
+      - proceso/sprint-2.md
+      - proceso/sprint-3.md
+      - Hoja de ruta: ROADMAP.md
+  - Generada:
+      - documentacion-generada.md
+      - Evaluación P1–P4: generado/evaluacion.md
+      - Trazabilidad: generado/trazabilidad.md
+      - Calidad del código: generado/calidad.md
