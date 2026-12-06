@@ -106,7 +106,7 @@
   \panelheading{Verificación y certificación}
 
   \begin{itemize}
-    \item Un veredicto reproducible, no una opinión.
+    \item Un veredicto que salga igual cada vez que se compruebe.
     \item Una evidencia que se pueda auditar: un plan o un contraejemplo.
     \item Trazabilidad del requisito a la evidencia.
   \end{itemize}
@@ -169,8 +169,8 @@
   \end{tabular}
 
   \vspace{0.8em}
-  Ninguno combina las tres cosas: \textbf{traducción con IA}, \textbf{veredicto
-  formal con evidencia} y \textbf{trazabilidad estándar}.
+  Ninguno traduce el texto con IA y, además, da un veredicto formal con evidencia
+  trazable en formatos estándar.
 \end{frame}
 
 % ==========================================================================
@@ -198,7 +198,7 @@
 
   \vspace{1.5em}
   \raggedright
-  \panelheading{La decisión clave (ADR-001)}
+  \panelheading{La decisión de diseño principal (ADR-001)}
 
   El LLM solo propone la representación. A partir de la aprobación todo es
   determinista: compilar a PDDL, planificar y validar el plan no usan red, hora
@@ -222,7 +222,7 @@
 
   \vspace{0.8em}
   Sobre un conjunto de requisitos, el verificador comprueba si se pueden cumplir
-  a la vez y, si no, devuelve el \textbf{subconjunto mínimo en conflicto}.
+  a la vez y, si no, devuelve el subconjunto mínimo en conflicto.
 \end{frame}
 
 \begin{frame}{Un núcleo universal y un perfil por dominio}
@@ -403,7 +403,7 @@
   \panelheading{Conflictos que no ve}
 
   Tres requisitos del hospital se cumplen por separado pero no a la vez. El LLM
-  juez no lo detecta en \textbf{ninguna} de las 10 ejecuciones; ReqExec lo
+  juez no lo detecta en ninguna de las 10 ejecuciones; ReqExec lo
   detecta siempre y señala los tres requisitos.
 
   \panelheading{Incumplimientos que da por buenos}
@@ -418,25 +418,25 @@
 
   \panelheading{Conclusión}
 
-  El LLM es bueno traduciendo, no decidiendo. Por eso en ReqExec traduce, una
-  persona aprueba y el planificador decide.
+  En ReqExec el LLM solo traduce el requisito; una persona aprueba la traducción
+  y el veredicto lo decide el planificador.
 \end{twocols}
 \end{frame}
 
 \begin{frame}{Conclusiones}
   \begin{itemize}
-    \item ReqExec convierte requisitos en texto en \textbf{veredictos
-          reproducibles con evidencia}: un plan, un contraejemplo o el
-          subconjunto mínimo en conflicto.
-    \item Separar el LLM del núcleo determinista da \textbf{exactitud y
-          reproducibilidad} que un LLM solo no alcanza (100\,\% frente a 88\,\% y
-          70\,\%).
-    \item Los dominios nuevos se declaran con un perfil, \textbf{sin programar}, y
-          el propio LLM ayuda a proponerlos.
-    \item Todo está definido en \textbf{estándares}: ReqIF, SysML v2, OSLC, RDF,
-          SHACL y OpenAPI, con trazabilidad del requisito a la evidencia.
-    \item El sistema se construye, prueba, documenta y despliega con
-          \textbf{un solo comando}, y se gestiona con Scrum en GitHub.
+    \item ReqExec convierte requisitos en texto en veredictos reproducibles, cada
+          uno con su evidencia: un plan, un contraejemplo o el subconjunto mínimo
+          en conflicto.
+    \item Con el LLM separado del núcleo determinista, ReqExec acierta el 100\,\%
+          y repite el resultado en todas las ejecuciones; el LLM solo se queda en
+          el 88\,\% de aciertos y el 70\,\% de reproducibilidad.
+    \item Un dominio nuevo se declara con un perfil YAML, sin programar, y el
+          propio LLM puede proponer el borrador.
+    \item Los requisitos entran y salen en ReqIF, SysML v2, OSLC y Excel, y la
+          trazabilidad hasta la evidencia queda en un grafo RDF validado con SHACL.
+    \item \texttt{make all} construye, prueba, documenta y despliega el sistema, y
+          el proyecto se ha gestionado con Scrum en GitHub.
   \end{itemize}
 \end{frame}
 
