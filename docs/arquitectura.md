@@ -408,5 +408,7 @@ textos normativos IEEE son de pago y conviene revisarlos antes de declarar confo
   completo sale al pasar el ratón).
 - **Propuesta de perfil**: cada documento se trunca a 20 000 caracteres y la propuesta necesita
   un LLM real (no hay modo replay; el YAML guardado hace de grabación).
-- **RF-13 (grafo RDF)** sigue pendiente; el núcleo ya se exporta a OWL y OSLC a RDF/XML, así que
-  el grafo de trazabilidad puede construirse sobre estos artefactos.
+- **Grafo de trazabilidad (RF-13)**: `reqexec verify --trace grafo.ttl` exporta la cadena
+  requisito → IR → problema → veredicto → plan en Turtle (OSLC RM/QM y PROV-O), validada con las
+  formas SHACL de `src/reqexec/trace-shapes.ttl`; `trace.chain` la recorre con SPARQL. No hay
+  todavía ruta en la API ni botón en la web.
