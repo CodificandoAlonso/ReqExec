@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -173,8 +172,11 @@ def judge_prompt(profile: str, profile_cases: list[Case], spaces: dict[str, Work
 
 def parse_judge(reply: str, profile_cases: list[Case]) -> dict[str, str]:
     """Respuestas normalizadas del juez; lo que no conteste queda como NO_ANSWER."""
-    found = re.search(r"\{.*\}", reply, re.DOTALL)
-    data = json.loads(found.group(0)) if found else {}
+    start = reply.find("{")
+    try:  # el primer objeto JSON; lo que venga detrás se ignora
+        data = json.JSONDecoder().raw_decode(reply, start)[0] if start >= 0 else {}
+    except json.JSONDecodeError:
+        data = {}
     verdicts = {k: str(v).upper() for k, v in data.get("verdicts", {}).items()}
     groups = {
         "+".join(g.get("members", [])): (

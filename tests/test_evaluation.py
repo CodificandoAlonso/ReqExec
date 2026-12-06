@@ -45,6 +45,8 @@ def test_parse_judge_normalizes_answers():
     )
     assert parse_judge(reply, mine) == {"A": "VIOLATED", "A+B": "CONFLICT: A, B"}
     assert parse_judge("sin json", mine) == {"A": "NO_ANSWER", "A+B": "NO_ANSWER"}
+    assert parse_judge('{"verdicts": {"A": "x"}} y {otro}', mine)["A"] == "X"
+    assert parse_judge("{roto", mine)["A"] == "NO_ANSWER"
 
 
 def test_metrics_count_faults_and_false_positives():
