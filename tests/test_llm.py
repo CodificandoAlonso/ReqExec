@@ -28,6 +28,12 @@ def test_parse_answer_extracts_json():
 
 
 @pytest.mark.req("RF-02")
+def test_parse_answer_flattens_nested_conditions():
+    nested = Z1.replace('[{"variable"', '[{"conditions": [{"variable"').replace("}]}", "}]}]}")
+    assert parse_answer("R", "texto", nested).forbidden == parse_answer("R", "texto", Z1).forbidden
+
+
+@pytest.mark.req("RF-02")
 def test_parse_answer_rejects_invalid_ir():
     with pytest.raises(FormalizationError):
         parse_answer("R", "texto", '{"pattern": "CAPABILITY"}')

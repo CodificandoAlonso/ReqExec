@@ -108,6 +108,12 @@ def parse_answer(req_id: str, text: str, answer: str) -> Requirement:
     try:
         data: dict[str, Any] = json.loads(match.group(0))
         data.update(id=req_id, text=text, approved=False)
+        for key in ("goal", "forbidden"):  # a veces el LLM anida la lista en {"conditions": [...]}
+            data[key] = [
+                c
+                for item in data.get(key) or []
+                for c in (item.get("conditions", [item]) if isinstance(item, dict) else [item])
+            ]
         return Requirement.model_validate(data)
     except (json.JSONDecodeError, ValidationError) as exc:
         raise FormalizationError(f"IR inválida: {exc}") from exc
