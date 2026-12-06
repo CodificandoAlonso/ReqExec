@@ -1,0 +1,3 @@
+[submodule "presentacion/plantillas"]
+	path = presentacion/plantillas
+	url = https://github.com/Ragarr/Plantillas-LaTeX.git

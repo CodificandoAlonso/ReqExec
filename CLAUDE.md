@@ -78,6 +78,7 @@ Todo funciona sin red: el LLM está en modo `replay` (respuestas grabadas) salvo
 | `tests/` | Pruebas; `test_examples.py` es el oráculo funcional de la demo |
 | `scripts/trazabilidad.py` | Matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas (`make trace`) |
 | `Makefile`, `Dockerfile`, `.github/workflows/` | Comando único, imagen y CI/CD (`ci.yml`, que también publica la web, y `release.yml`) |
+| `presentacion/` | Presentación de la defensa en LaTeX (`ReqExec.tex`, plantilla UC3M en el submódulo `plantillas/`; `make slides`) |
 | `mkdocs.yml`, `docs/index.md` | Web de la documentación (MkDocs Material); la portada explica cómo desplegar |
 | `docs/` | `requisitos.md`, `arquitectura.md`, `adr/`, `ROADMAP.md`, `proceso/`, `archivo/` |
 
