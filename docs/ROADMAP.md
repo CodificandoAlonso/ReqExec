@@ -9,7 +9,6 @@ requisito como `Hecho` en `docs/requisitos.md`.
 - [ ] (descubrir que es) **RF-13 Grafo RDF de trazabilidad:** `src/reqexec/trace.py` con rdflib (OSLC RM/QM +
       PROV-O): requisito → IR → problema → veredicto → plan. Exportación Turtle.
 - [ ] **Persistencia:** guardar y cargar el espacio de trabajo en un fichero JSON.
-- [ ] **RNF-06 Rendimiento:** prueba que mida el tiempo de cada verificación.
 - [ ] **Conectores contra servidores reales:** la SysML v2 API ya está probada contra la Pilot
       Implementation (`make demo-sysml`). Falta DOORS Next por OSLC (autenticación Jazz/OAuth)
       y validar los `.sysml` generados con el analizador de la Pilot Implementation.
