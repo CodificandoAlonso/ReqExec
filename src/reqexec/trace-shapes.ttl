@@ -1,0 +1,43 @@
+# Formas SHACL del grafo de trazabilidad de ReqExec (src/reqexec/trace.py).
+# Comprueban que la cadena requisito -> IR -> problema -> veredicto -> plan es auditable.
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix oslc_rm: <http://open-services.net/ns/rm#> .
+@prefix oslc_qm: <http://open-services.net/ns/qm#> .
+@prefix rx:      <urn:reqexec:ns#> .
+
+rx:RequirementShape a sh:NodeShape ;
+    sh:targetClass oslc_rm:Requirement ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dcterms:description ; sh:minCount 1 ] .
+
+# Cada IR sale de un único requisito y dice si una persona la ha aprobado.
+rx:IRShape a sh:NodeShape ;
+    sh:targetClass rx:IR ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:class oslc_rm:Requirement ;
+                  sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rx:pattern ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rx:approved ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+rx:ProblemShape a sh:NodeShape ;
+    sh:targetClass rx:Problem ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:class rx:IR ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rx:pddl ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# Cada veredicto tiene uno de los cinco valores y dice de qué sale (la IR o el problema).
+rx:ResultShape a sh:NodeShape ;
+    sh:targetClass oslc_qm:TestResult ;
+    sh:property [ sh:path oslc_qm:status ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "SATISFIED" "VIOLATED" "UNREACHABLE" "UNKNOWN" "NOT_FORMALIZABLE" ) ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:or ( [ sh:class rx:IR ] [ sh:class rx:Problem ] ) ] ;
+    sh:property [ sh:path rx:evidence ; sh:class rx:Plan ; sh:maxCount 1 ] .
+
+# Ningún plan se muestra como evidencia sin validar (RF-06).
+rx:PlanShape a sh:NodeShape ;
+    sh:targetClass rx:Plan ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:class rx:Problem ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rx:validated ; sh:hasValue true ] .
