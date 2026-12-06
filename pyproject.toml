@@ -22,6 +22,7 @@ dependencies = [
     # IA generativa en el producto (ADR-003)
     "github-copilot-sdk>=1.0.17",
     "pypdf>=7.2.0",
+    "pyshacl>=0.40.2",
 ]
 
 [dependency-groups]
@@ -59,6 +60,8 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "-ra"]
+# Avisos internos de rdflib al validar con pyshacl (no de nuestro código).
+filterwarnings = ["ignore::DeprecationWarning:rdflib.*"]
 markers = [
     "req(id): requisito(s) del sistema que verifica la prueba, p. ej. @pytest.mark.req(\"RF-03\")",
 ]
