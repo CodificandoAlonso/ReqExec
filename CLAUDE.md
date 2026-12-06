@@ -39,6 +39,7 @@ make install   # uv sync (Python 3.12+; instala uv si falta)
 make demo      # verificación de los ejemplos en consola
 make demo-live # demo 3: el LLM propone el perfil y formaliza (necesita un LLM real)
 make run       # web en http://127.0.0.1:8000
+make eval      # evaluación de la hipótesis (P1–P4) con el conjunto dorado
 make check     # OBLIGATORIO antes de cada push: lint, mypy, pytest (cobertura ≥ 80 %) y trazabilidad
 make format    # arregla el formato
 ```
@@ -64,12 +65,14 @@ Todo funciona sin red: el LLM está en modo `replay` (respuestas grabadas) salvo
 | `src/reqexec/bridge.py` | Registros → `Workspace` con política de aprobación (`never`/`source`/`all`) |
 | `src/reqexec/sources/` | Orígenes por URI: Excel/CSV, ReqIF, SysML v2, SysML v2 API, OSLC RM, biblioteca SQLite |
 | `src/reqexec/ontology/` | Dominio: núcleo (`core.yaml`, `core-v1.pddl`) + perfil; condición → átomo, validación e IR → problema PDDL (`UniversalDomain`) |
+| `src/reqexec/evaluation.py` | Evaluación de la hipótesis (OE5): P1–P4 de ReqExec frente a un LLM juez sobre el conjunto dorado (`make eval`) |
 | `src/reqexec/examples.py` | Genera los ejemplos en todos los formatos (`make examples`); no se editan a mano |
 | `domains/amr-cell/` | Perfil de la célula AMR de la demo |
 | `domains/hospital-logistics/` | Perfil universal del segundo dominio |
 | `examples/amr-cell/` | `requirements.yaml` (con el veredicto esperado de cada requisito), `llm-cache.yaml` y la demo en xlsx/csv/reqif/sysml/rdf/json (generados) |
 | `examples/hospital-logistics/` | Requisitos del segundo dominio con su oráculo (`requirements.yaml`) |
 | `examples/warehouse/` | Demo 3 (`make demo-live`, LLM real): descripción, documentos de empresa y requisitos solo en texto; sin perfil ni IR preescritos |
+| `examples/golden/` | Conjunto dorado (`golden.yaml`, veredictos fijados antes de evaluar) y respuestas grabadas del LLM juez (`llm-judge.yaml`) |
 | `tests/` | Pruebas; `test_examples.py` es el oráculo funcional de la demo |
 | `scripts/trazabilidad.py` | Matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas (`make trace`) |
 | `Makefile`, `Dockerfile`, `.github/workflows/` | Comando único, imagen y CI/CD (`ci.yml`, `release.yml`) |
