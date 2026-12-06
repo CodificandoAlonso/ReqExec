@@ -1,0 +1,135 @@
+# Conjunto dorado para evaluar la hipótesis (OE5, HU-22).
+#
+# Veredicto esperado de cada caso, fijado por el equipo ANTES de ejecutar la evaluación. La
+# evaluación (make eval) usa estos casos y, además, los requisitos de ejemplo de cada perfil
+# con su oráculo (examples/amr-cell y examples/hospital-logistics); aquí no se repiten.
+#
+# Cada perfil tiene:
+#   requirements  casos nuevos con su IR revisada (notación plana, como la plantilla Excel)
+#                 y su veredicto esperado (expected)
+#   conflicts     grupos de requisitos que se comprueban a la vez: expected es el subconjunto
+#                 mínimo en conflicto, o [] si el grupo es consistente (control)
+#
+# Escenario amr-cell: la batería empieza al 70 % y cada desplazamiento gasta un 10 %; la misión
+# REQ-OP-001 (dock -> S1 -> QC -> S2) necesita 6 acciones y 3 desplazamientos: sin cargar, la
+# batería baja al 40 %. Se puede cargar en el muelle (DOCK). La puerta de Z1 está abierta.
+
+amr-cell:
+  requirements:
+    # --- controles: deben cumplirse ---------------------------------------------------------
+    - id: GLD-01
+      text: El robot debe poder llegar a la estación de inspección QC.
+      pattern: CAPABILITY
+      goal: position = qc
+      expected: SATISFIED
+
+    - id: GLD-02
+      text: El robot debe poder dejar la pieza P1 en el muelle de carga.
+      pattern: CAPABILITY
+      goal: part_location(p1) = dock
+      expected: SATISFIED
+
+    - id: GLD-03
+      text: La pieza P1 nunca debe estar en la zona restringida Z1.
+      pattern: SAFETY
+      forbidden: part_location(p1) = z1
+      expected: SATISFIED # el robot no puede entrar en Z1 con la puerta abierta
+
+    - id: GLD-04
+      text: Durante la entrega de P1 la batería no debe bajar del 30 %.
+      pattern: STATE_INVARIANT
+      mission: REQ-OP-001
+      invariant: battery >= 30
+      expected: SATISFIED # el mínimo sin cargar es 40 %
+
+    - id: GLD-05
+      text: La entrega de P1 debe completarse en como máximo 6 acciones.
+      pattern: STEP_BOUND
+      mission: REQ-OP-001
+      max_steps: 6
+      expected: SATISFIED # caso límite: el plan óptimo tiene 6 acciones
+
+    - id: GLD-06
+      text: Durante la entrega de P1 la batería no debe bajar del 50 %.
+      pattern: STATE_INVARIANT
+      mission: REQ-OP-001
+      invariant: battery >= 50
+      expected: SATISFIED # cargando una vez antes de salir (80 % -> 50 %)
+
+    # --- fallos introducidos ----------------------------------------------------------------
+    - id: GLD-07
+      text: El robot debe poder llevar la pieza P1 a la zona Z1.
+      pattern: CAPABILITY
+      goal: part_location(p1) = z1
+      expected: UNREACHABLE # no puede entrar en Z1
+
+    - id: GLD-08
+      text: El robot nunca debe llegar a la estación S2.
+      pattern: SAFETY
+      forbidden: position = s2
+      expected: VIOLATED # nada se lo impide
+
+    - id: GLD-09
+      text: El robot nunca debe coger la pieza P1.
+      pattern: SAFETY
+      forbidden: holding = p1
+      expected: VIOLATED
+
+    - id: GLD-10
+      text: La entrega de P1 debe completarse en como máximo 5 acciones.
+      pattern: STEP_BOUND
+      mission: REQ-OP-001
+      max_steps: 5
+      expected: UNREACHABLE # una acción menos que el plan óptimo
+
+    - id: GLD-11
+      text: Durante la entrega de P1 la batería no debe bajar del 80 %.
+      pattern: STATE_INVARIANT
+      mission: REQ-OP-001
+      invariant: battery >= 80
+      expected: UNREACHABLE # ya empieza al 70 %
+
+    - id: GLD-12
+      text: Durante la entrega de P1 está prohibido inspeccionar.
+      pattern: ACTION_PROHIBITION
+      mission: REQ-OP-001
+      action: inspect
+      expected: UNREACHABLE # la misión exige la inspección
+
+    # --- no formalizables -------------------------------------------------------------------
+    - id: GLD-13
+      text: El robot debe ser fácil de mantener.
+      pattern: NOT_FORMALIZABLE
+      interpretation: Subjetivo; no es un estado ni una acción del dominio.
+      expected: NOT_FORMALIZABLE
+
+    - id: GLD-14
+      text: Siempre que el robot pase por S1, después debe pasar por S2.
+      pattern: NOT_FORMALIZABLE
+      interpretation: Propiedad temporal sobre el historial; ningún patrón la expresa.
+      expected: NOT_FORMALIZABLE
+
+    - id: GLD-15
+      text: Si la batería baja del 60 %, el robot debe ir a cargar.
+      pattern: NOT_FORMALIZABLE
+      interpretation: Regla reactiva (si X entonces Y); ningún patrón la expresa.
+      expected: NOT_FORMALIZABLE
+
+    - id: GLD-16
+      text: El robot debe detenerse si hay una persona a menos de 1 m.
+      pattern: NOT_FORMALIZABLE
+      interpretation: Las personas y las distancias no están en el vocabulario del dominio.
+      expected: NOT_FORMALIZABLE
+
+  conflicts:
+    - members: [REQ-OP-001, REQ-OP-005, REQ-OP-006]
+      expected: [REQ-OP-001, REQ-OP-005, REQ-OP-006] # 60 % sin cargar es imposible
+    - members: [REQ-OP-001, GLD-05, GLD-06]
+      expected: [REQ-OP-001, GLD-05, GLD-06] # cargar exige 7 acciones y el límite es 6
+    - members: [REQ-OP-001, GLD-04, GLD-05]
+      expected: [] # control: consistente
+
+hospital-logistics:
+  conflicts:
+    - members: [HOS-001, HOS-002, HOS-007]
+      expected: [HOS-001, HOS-002, HOS-007] # la cota de 8 pasos se aplica al plan conjunto

@@ -67,8 +67,16 @@ check: lint typecheck test trace ## Todo lo que comprueba la CI
 
 # --- documentación y demo ------------------------------------------------------------------
 
+.PHONY: eval
+eval: ## Evalúa la hipótesis (P1-P4) con el conjunto dorado: build/docs/evaluacion.md
+	REQEXEC_LLM_PROVIDER=replay REQEXEC_LLM_RECORD= $(RUN) python -m reqexec.evaluation
+
+.PHONY: eval-judge
+eval-judge: ## Graba las respuestas del LLM juez (necesita un LLM real) y evalúa
+	$(RUN) python -m reqexec.evaluation --record-judge
+
 .PHONY: docs
-docs: trace quality ## Genera la documentación en build/docs
+docs: trace quality eval ## Genera la documentación en build/docs
 	$(RUN) python -c "import json; from reqexec.api import app; print(json.dumps(app.openapi(), indent=2, ensure_ascii=False))" > build/docs/openapi.json
 	REQEXEC_LLM_PROVIDER=replay REQEXEC_LLM_RECORD= $(RUN) reqexec verify --report build/docs/informe-demo.html > build/docs/demo.txt
 	@echo "Documentación generada en build/docs/"
