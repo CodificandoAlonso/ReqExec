@@ -1,473 +1,537 @@
-% Memoria final de ReqExec: presentación de la defensa (HU-25).
+% Presentación de la defensa de ReqExec (HU-25), formato PechaKucha: 20 diapositivas
+% de 20 s (6 min 40 s). Cada diapositiva avanza sola a los 20 s en el visor de PDF a
+% pantalla completa; para avanzar a mano, deja \pk vacío.
 % Plantilla beamer UC3M del submódulo plantillas/ (Ragarr/Plantillas-LaTeX).
 % Compilar desde la raíz del repositorio:  make slides  ->  presentacion/ReqExec.pdf
 \documentclass[aspectratio=169,9pt]{beamer}
 \usetheme{uc3m}
 \renewcommand{\ucmimgpath}{plantillas/beamer-uc3m/logos/}
-\graphicspath{{../docs/img/}}
+\graphicspath{{figs/}}
 
 \usepackage[spanish,es-noquoting]{babel}
 \usepackage{booktabs}
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fontawesome5}
+\usepackage{qrcode}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds,fit}
 
-\title{ReqExec: requisitos ejecutables verificados por planificación}
-\date{Digitalización de Ingeniería de Sistemas Complejos · Diciembre 2026}
+\newcommand{\pk}{\transduration{20}}
+
+\definecolor{okgreen}{HTML}{2E7D32}
+\definecolor{badred}{HTML}{C62828}
+\definecolor{softblue}{HTML}{E8EEF6}
+
+% Diez intentos: 1 = acierta (verde), 0 = se equivoca (rojo)
+\newcommand{\intentos}[2][0.5]{%
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \foreach \c [count=\i] in {#2} {
+      \ifnum\c=1 \fill[okgreen] (\i*#1,0) circle (0.17);
+      \else \fill[badred] (\i*#1,0) circle (0.17); \fi}
+  \end{tikzpicture}}
+
+% Mapa de la célula del robot
+\newcommand{\celda}{%
+    \tikzset{st/.style={draw=uc3mblue, line width=0.8pt, rounded corners=3pt, fill=white,
+                        minimum width=1.25cm, minimum height=0.65cm, font=\bfseries},
+             lab/.style={font=\scriptsize, text=bodygray}}
+    \node[st] (dock) at (0,0) {DOCK};
+    \node[st] (s1) at (2.6,0) {S1};
+    \node[st] (qc) at (5.2,1.1) {QC};
+    \node[st, draw=badred, dashed, fill=badred!8] (z1) at (5.2,-1.1) {Z1};
+    \node[st] (s2) at (7.8,0) {S2};
+    \foreach \a/\b in {dock/s1, s1/qc, qc/s2, s1/z1, z1/s2} \draw[gray!60, line width=1.2pt] (\a) -- (\b);
+    \node[lab, below=1pt of dock] {cargador};
+    \node[lab, below=1pt of s1] {recogida};
+    \node[lab, above=1pt of qc] {inspección};
+    \node[lab, below=1pt of z1, align=center] {zona restringida\\(puerta abierta)};
+    \node[lab, below=1pt of s2] {entrega};
+}
+
+\title{ReqExec: comprobar requisitos con IA y planificación automática}
+\date{Digitalización de Ingeniería de Sistemas Complejos · 10 de diciembre de 2026}
 \author{Raúl Aguilar Arroyo · Alberto Penas Díaz · Héctor Alvarez\\
         Andrea López · Arturo Hernanz}
 
 \begin{document}
 
+% ------------------------------------------------------------------ 1. portada --
 \begin{frame}[plain,noframenumbering]
+  \pk
   \titlepage
 \end{frame}
 
-% ==========================================================================
-\section{El problema}
+% ------------------------------------------------------------------ 2. problema --
+\begin{frame}{Los requisitos se revisan tarde y a mano}
+  \pk
+  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\ucmbodysetup
+    \panelheading{¿Qué es un requisito?}
 
-\begin{frame}{Los requisitos se comprueban tarde y a mano}
-\begin{twocols}
-  \panelheading{Síntoma}
+    Una frase que dice qué debe hacer un sistema. Por ejemplo: «el robot no
+    debe entregar piezas sin inspeccionar».
 
-  Los requisitos de un sistema ciberfísico están en texto. Sus incumplimientos y
-  los conflictos entre ellos se descubren en revisión manual o en integración, y
-  esa revisión no es reproducible.
+    \panelheading{¿Qué pasa hoy?}
 
-  \panelheading{Causa}
-
-  El texto es ambiguo y no tiene un vínculo ejecutable con un modelo del sistema.
-  El recurso más a mano, preguntar a un LLM, no es determinista ni deja una
-  evidencia que otra persona pueda comprobar.
-\nextcol
-  \panelheading{Por qué importa}
-
-  \begin{itemize}
-    \item Un defecto de requisitos corregido al escribirlo cuesta mucho menos que
-          uno que llega a integración (Boehm y Basili, 2001).
-    \item En dominios certificados hay que demostrar, con evidencia trazable, que
-          cada requisito se ha comprobado.
-    \item Traducir texto a PDDL con un LLM da resultados que parecen correctos
-          pero no lo son: con GPT-4o, el 94,4\,\% es resoluble y solo el
-          24,8\,\% es semánticamente correcto (Planetarium, 2025).
-  \end{itemize}
-\end{twocols}
+    Se escriben en Word o en Excel y una persona los revisa a ojo. Muchos
+    errores aparecen cuando el sistema ya está montado, que es cuando más cuesta
+    arreglarlos.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.55\linewidth}\vspace{2mm}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      \node[font=\bfseries\small, text=inkdark] at (2.6,4.9) {Coste de corregir un error};
+      \fill[uc3mlight] (0.6,0) rectangle (2.0,0.25);
+      \fill[badred!80] (3.2,0) rectangle (4.6,4.2);
+      \draw[thick, bodygray] (0,0) -- (5.2,0);
+      \node[above, font=\bfseries] at (1.3,0.25) {1 vez};
+      \node[above, font=\bfseries, text=badred] at (3.9,4.2) {hasta 100 veces};
+      \node[below, align=center, font=\small] at (1.3,0) {al escribir\\el requisito};
+      \node[below, align=center, font=\small] at (3.9,0) {con el sistema\\ya entregado};
+      \node[font=\scriptsize, text=bodygray] at (2.6,-1.3) {Boehm y Basili, IEEE Computer, 2001};
+    \end{tikzpicture}
+  \end{minipage}
 \end{frame}
 
-\begin{frame}{Hipótesis}
-  \panelheading{Si \dots}
+% ------------------------------------------------------------- 3. la IA sola --
+\begin{frame}{Preguntar a una IA tampoco basta}
+  \pk
+  \begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\ucmbodysetup
+    Le preguntamos a GitHub Copilot, diez veces, si el robot cumple este
+    requisito:
 
-  los requisitos se formalizan con un LLM a una representación tipada aprobada
-  por una persona y se verifican con un planificador PDDL sobre un dominio
-  curado,
+    \vspace{0.4em}
+    {\large «No se entregan piezas sin inspeccionar.»}
 
-  \panelheading{entonces \dots}
-
-  la exactitud de los veredictos es mayor y reproducible (idéntica en 10 de 10
-  ejecuciones),
-
-  \panelheading{respecto a \dots}
-
-  pedir a un LLM que juzgue directamente esos mismos requisitos, sin verificador
-  simbólico, medido sobre un conjunto dorado de al menos 30 requisitos con
-  incumplimientos y conflictos introducidos.
+    \vspace{0.4em}
+    La respuesta correcta es que no se cumple. Copilot acertó en 6 de los 10
+    intentos: con la misma pregunta, la respuesta cambia de una vez a otra.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.56\linewidth}\vspace{10mm}
+    \centering
+    \begin{tikzpicture}
+      \node at (0,0) {\scalebox{1.6}{\intentos{1,1,0,1,0,0,1,0,1,1}}};
+      \foreach \i in {1,...,10} \node[font=\scriptsize, text=bodygray] at ({(\i-5.5)*0.8},-0.75) {\i};
+      \node[font=\small, text=bodygray] at (0,-1.35) {intento};
+      \fill[okgreen] (-2.6,-2.2) circle (0.13); \node[anchor=west, font=\small] at (-2.4,-2.2) {acierta: «se incumple»};
+      \fill[badred] (0.9,-2.2) circle (0.13); \node[anchor=west, font=\small] at (1.1,-2.2) {falla: «se cumple»};
+    \end{tikzpicture}
+  \end{minipage}
 \end{frame}
 
-\begin{frame}{Objetivos}
-  \panelheading{Objetivo general}
-
-  Desarrollar un sistema que traduzca requisitos en lenguaje natural a una
-  representación tipada aprobada por una persona y los verifique de forma
-  determinista con un planificador PDDL, con evidencia ejecutable y trazable.
-
-  \vspace{0.6em}
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    OE1 & Analizar el estado de la cuestión \\
-    OE2 & Diseñar la arquitectura que separa el LLM del núcleo determinista \\
-    OE3 & Implementar el flujo requisito $\to$ IR $\to$ aprobación $\to$ PDDL $\to$ veredicto \\
-    OE4 & Integrar estándares de trazabilidad (SysML v2, RDF, SHACL) \\
-    OE5 & Evaluar la hipótesis (P1--P4) frente a un LLM que juzga sin verificador \\
-    \bottomrule
-  \end{tabular}
-\end{frame}
-
-% ==========================================================================
-\section{Necesidades del negocio}
-
-\begin{frame}{Quién lo usa y qué necesita}
-\begin{twocols}
-  \panelheading{Ingeniería de requisitos}
-
-  \begin{itemize}
-    \item Saber al escribir un requisito si se puede cumplir.
-    \item Detectar requisitos incompatibles y cuáles chocan.
-    \item Seguir trabajando en sus herramientas (Excel, DOORS, SysML).
-  \end{itemize}
-
-  \panelheading{Verificación y certificación}
-
-  \begin{itemize}
-    \item Un veredicto que salga igual cada vez que se compruebe.
-    \item Una evidencia que se pueda auditar: un plan o un contraejemplo.
-    \item Trazabilidad del requisito a la evidencia.
-  \end{itemize}
-\nextcol
-  \panelheading{Dirección técnica}
-
-  \begin{itemize}
-    \item Usar IA generativa sin perder el control: nada se verifica sin la
-          aprobación de una persona.
-    \item Cambiar de proveedor de LLM sin tocar código.
-    \item Reutilizar el sistema en otros dominios sin programar.
-    \item Desplegarlo en una máquina limpia con un solo comando.
-  \end{itemize}
-\end{twocols}
-\end{frame}
-
-\begin{frame}{Requisitos del sistema}
-\begin{twocols}
-  \panelheading{17 funcionales}
-
-  \begin{itemize}
-    \item Importar requisitos desde YAML, Excel, ReqIF, SysML v2 y OSLC RM.
-    \item Formalizar con IA generativa a una IR tipada y validada.
-    \item Ningún requisito se verifica sin aprobación humana.
-    \item Veredicto por patrón con plan o contraejemplo validado.
-    \item Subconjunto mínimo de requisitos en conflicto.
-    \item Grafo RDF de trazabilidad validado con SHACL.
-    \item Dominios declarados como perfiles, sin código.
-  \end{itemize}
-\nextcol
-  \panelheading{6 no funcionales}
-
-  \begin{itemize}
-    \item Proveedor de LLM configurable por variables de entorno.
-    \item Mismo veredicto y mismo plan en ejecuciones repetidas.
-    \item Funciona sin red con respuestas grabadas.
-    \item \texttt{make all} en una máquina limpia.
-    \item Cobertura $\geq$ 80\,\%, ruff y mypy sin errores.
-    \item Menos de 10\,s por verificación.
-  \end{itemize}
-
-  \panelheading{Estado}
-
-  Los 23 requisitos están hechos y cada uno tiene al menos una prueba.
-\end{twocols}
-\end{frame}
-
-\begin{frame}{El hueco en el estado de la cuestión}
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Trabajo & Qué hace & Qué le falta \\
-    \midrule
-    LLM+P, Guan et al. & LLM $\to$ PDDL y planificador & Resuelven tareas; no verifican requisitos \\
-    Planetarium, Text2World & Benchmarks de texto a PDDL & Miden el problema; no lo resuelven \\
-    nl2spec & LLM $\to$ LTL con persona en el bucle & Sin ejecución ni evidencia \\
-    SysMBench, Dehn et al. & LLM $\to$ SysML v2 & Generan el modelo; no verifican \\
-    FRET (NASA) & Lenguaje estructurado $\to$ lógica temporal & Exige escribir en un lenguaje restringido \\
-    StrictDoc & Requisitos versionados y trazados & Trazabilidad sin verificación \\
-    \bottomrule
-  \end{tabular}
-
-  \vspace{0.8em}
-  Ninguno traduce el texto con IA y, además, da un veredicto formal con evidencia
-  trazable en formatos estándar.
-\end{frame}
-
-% ==========================================================================
-\section{Arquitectura}
-
-\begin{frame}{Del texto al veredicto}
-  \centering
+% ------------------------------------------------------- 4. necesidades negocio --
+\begin{frame}{Necesidades del negocio}
+  \pk
+  \vspace{4mm}
   \resizebox{\linewidth}{!}{%
-  \begin{tikzpicture}[
-      box/.style={draw=uc3mblue, rounded corners=2pt, fill=white, minimum height=2.2em,
-                  text width=5.8em, align=center, font=\small},
-      ai/.style={box, fill=uc3mlight!45},
-      arr/.style={-{Stealth}, uc3mblue, thick},
-      node distance=1.1em]
-    \node[box] (t) {Requisito en texto};
-    \node[ai, right=of t] (ir) {IR tipada (LLM)};
-    \node[box, right=of ir] (ok) {Aprobación humana};
-    \node[box, right=of ok] (p) {Problema PDDL};
-    \node[box, right=of p] (pl) {Planificador};
-    \node[box, right=of pl] (v) {Veredicto + plan validado};
-    \foreach \a/\b in {t/ir, ir/ok, ok/p, p/pl, pl/v} \draw[arr] (\a) -- (\b);
-    \draw[dashed, bodygray] ($(ok.north west)+(-0.55em,1.6em)$) -- ($(ok.south west)+(-0.55em,-1.6em)$)
-      node[below, font=\scriptsize, text=bodygray] {frontera};
+  \begin{tikzpicture}[card/.style={draw=uc3mlight, line width=1pt, rounded corners=4pt, fill=softblue,
+                      text width=3.75cm, minimum height=4.6cm, align=center, inner sep=8pt}]
+    \node[card] (a) at (0,0) {{\Huge\color{uc3mblue}\faUserEdit}\\[4mm]
+      {\bfseries Quien escribe requisitos}\\[3mm]
+      Saber al momento si un requisito se puede cumplir y con cuáles choca.};
+    \node[card, right=5mm of a] (b) {{\Huge\color{uc3mblue}\faClipboardCheck}\\[4mm]
+      {\bfseries Calidad y certificación}\\[3mm]
+      Una respuesta que salga igual cada vez y una prueba que otra persona pueda revisar.};
+    \node[card, right=5mm of b] (c) {{\Huge\color{uc3mblue}\faBuilding}\\[4mm]
+      {\bfseries Dirección técnica}\\[3mm]
+      Seguir con sus herramientas (Excel, DOORS, SysML) y que ninguna decisión dependa solo de la IA.};
+  \end{tikzpicture}}
+\end{frame}
+
+% --------------------------------------------------------------- 5. propuesta --
+\begin{frame}{Nuestra propuesta: repartir el trabajo}
+  \pk
+  \vspace{3mm}
+  \centering
+  \resizebox{0.92\linewidth}{!}{%
+  \begin{tikzpicture}[paso/.style={draw=uc3mblue, line width=1pt, rounded corners=4pt, fill=white,
+                      text width=3.9cm, minimum height=3.3cm, align=center, inner sep=7pt},
+                      arr/.style={-{Stealth[length=3mm]}, uc3mblue, line width=1.4pt}]
+    \node[paso, fill=softblue] (a) at (0,0) {{\Huge\color{uc3mblue}\faMagic}\\[3mm]
+      {\bfseries 1. La IA traduce}\\[2mm] la frase a una ficha con campos fijos, usando solo el vocabulario del sistema.};
+    \node[paso, right=9mm of a] (b) {{\Huge\color{uc3mblue}\faUserCheck}\\[3mm]
+      {\bfseries 2. Una persona aprueba}\\[2mm] la ficha. Sin aprobación no se comprueba nada.};
+    \node[paso, right=9mm of b] (c) {{\Huge\color{uc3mblue}\faCogs}\\[3mm]
+      {\bfseries 3. Un planificador decide}\\[2mm] si el sistema puede saltarse el requisito, y enseña cómo.};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c);
   \end{tikzpicture}}
 
-  \vspace{1.5em}
-  \raggedright
-  \panelheading{La decisión de diseño principal (ADR-001)}
-
-  El LLM solo propone la representación. A partir de la aprobación todo es
-  determinista: compilar a PDDL, planificar y validar el plan no usan red, hora
-  ni azar. Por eso el mismo requisito da siempre el mismo veredicto, y cada
-  veredicto trae su evidencia.
+  \vspace{6mm}
+  {\large \textbf{Hipótesis:} repartido así, se acierta más, y con la misma respuesta cada vez,
+  que preguntándole directamente a la IA.}
 \end{frame}
 
-\begin{frame}{Patrones y veredictos}
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Patrón & Qué expresa & Veredicto y evidencia \\
-    \midrule
-    Capacidad & El sistema debe poder alcanzar un estado & Se cumple, con el plan \\
-    Seguridad & Un estado nunca debe alcanzarse & Se viola, con el contraejemplo \\
-    Invariante & Una variable respeta una cota durante una misión & Se cumple o la misión es imposible \\
-    Acción prohibida & Una acción no se usa durante una misión & Se cumple o la misión es imposible \\
-    Límite de pasos & La misión se completa en $\leq N$ acciones & Se cumple o la misión es imposible \\
-    No formalizable & Subjetivo, temporal o fuera del dominio & Se explica por qué \\
-    \bottomrule
-  \end{tabular}
-
-  \vspace{0.8em}
-  Sobre un conjunto de requisitos, el verificador comprueba si se pueden cumplir
-  a la vez y, si no, devuelve el subconjunto mínimo en conflicto.
-\end{frame}
-
-\begin{frame}{Un núcleo universal y un perfil por dominio}
-\begin{twocols}
-  \panelheading{Núcleo (alineado con IEEE 1872)}
-
-  Agentes, ubicaciones, objetos, capacidades y recursos, con su dominio PDDL
-  curado y revisado por el equipo. Es igual para todos los dominios.
-
-  \panelheading{Perfil del dominio}
-
-  Un fichero YAML declara las clases, los objetos, el vocabulario y el escenario
-  inicial. No hay que escribir PDDL ni código (ADR-010).
-\nextcol
-  \panelheading{Tres dominios}
-
-  \begin{itemize}
-    \item \textbf{Célula AMR:} un robot recoge, inspecciona y entrega una pieza.
-    \item \textbf{Logística hospitalaria:} medicación y muestras, sin código nuevo.
-    \item \textbf{Almacén:} el LLM propone el perfil a partir de documentos de la
-          empresa y una persona lo revisa (ADR-011).
-  \end{itemize}
-\end{twocols}
-\end{frame}
-
-\begin{frame}{Definido en términos de estándares}
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Estándar & Para qué \\
-    \midrule
-    ISO/IEC/IEEE 29148, EARS & Atributos del requisito y redacción normalizada \\
-    IEEE 1872 (CORA) & Estructura del núcleo ontológico \\
-    PDDL & Problemas de planificación que deciden el veredicto \\
-    SysML v2 y Systems Modeling API & Exportación y lectura desde un repositorio SysML v2 \\
-    ReqIF 1.2, Office Open XML & Intercambio con herramientas corporativas y Excel \\
-    OSLC RM / QM & Repositorios de requisitos y vocabulario de trazabilidad \\
-    OWL, RDF, SHACL, SPARQL, PROV-O & Ontología y grafo de trazabilidad validado y consultable \\
-    OpenAPI, REST & API del sistema \\
-    \bottomrule
-  \end{tabular}
-\end{frame}
-
-% ==========================================================================
-\section{Solución tecnológica}
-
-\begin{frame}{Tecnología}
-\begin{twocols}
-  \panelheading{Núcleo}
-
-  \begin{itemize}
-    \item Python 3.12 tipado, monolito modular (ADR-005).
-    \item unified-planning con Fast Downward (óptimo) y pyperplan.
-    \item Validación de cada plan antes de mostrarlo.
-  \end{itemize}
-
-  \panelheading{IA generativa}
-
-  \begin{itemize}
-    \item GitHub Copilot SDK, con la cuenta de Copilot o clave propia (OpenAI,
-          Anthropic, Azure).
-    \item Modo \emph{replay}: respuestas grabadas para trabajar sin red.
-  \end{itemize}
-\nextcol
-  \panelheading{Interfaces}
-
-  \begin{itemize}
-    \item Web de la demo sin dependencias de JavaScript.
-    \item API REST con FastAPI y OpenAPI.
-    \item CLI \texttt{reqexec}: verificar, convertir, publicar, proponer perfiles.
-  \end{itemize}
-
-  \panelheading{Trazabilidad}
-
-  \begin{itemize}
-    \item rdflib y pySHACL: grafo requisito $\to$ IR $\to$ problema $\to$
-          veredicto $\to$ plan.
-    \item Matriz Requisitos $\leftrightarrow$ ADR $\leftrightarrow$ Componentes
-          $\leftrightarrow$ Pruebas generada en cada cambio.
-  \end{itemize}
-\end{twocols}
-\end{frame}
-
-\begin{frame}{La web: el contraejemplo, paso a paso}
-  \ucmfigure{web-contraejemplo}
-\end{frame}
-
-\begin{frame}{DevOps: un solo comando y una tubería automática}
-\begin{twocols}
-  \panelheading{\texttt{make all}}
-
-  Instala, comprueba, documenta, construye la imagen Docker, la despliega y
-  comprueba que responde, en una máquina limpia y sin pasos manuales.
-
-  \panelheading{Integración continua}
-
-  En cada cambio: ruff, mypy, 168 pruebas unitarias, funcionales y de
-  integración (cobertura del 92\,\%), matriz de trazabilidad y \texttt{make all}.
-\nextcol
-  \panelheading{Entrega continua}
-
-  \begin{itemize}
-    \item Imagen pública en GHCR en cada cambio de \texttt{main}.
-    \item Documentación publicada en GitHub Pages.
-    \item \emph{Release} con imagen y paquete al etiquetar una versión.
-  \end{itemize}
-
-  \panelheading{Métricas de calidad}
-
-  Complejidad ciclomática e índice de mantenibilidad (radon) en cada
-  publicación de la documentación.
-\end{twocols}
-\end{frame}
-
-\begin{frame}{Proceso: Scrum en GitHub}
-\begin{twocols}
-  \panelheading{Planificación}
-
-  \begin{itemize}
-    \item 4 sprints, 26 historias de usuario y 5 épicas (OE1--OE5) en un
-          GitHub Project con responsable, fechas, requisitos y rama.
-    \item Una rama por historia, integración por \emph{pull request} con la CI
-          en verde.
-    \item Review y retrospectiva de cada sprint en \texttt{docs/proceso/}.
-  \end{itemize}
-\nextcol
-  \panelheading{Roles}
-
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Product Owner & Raúl \\
-    Scrum Master & Alberto \\
-    Desarrollo & Héctor, Andrea, Arturo \\
-    \bottomrule
-  \end{tabular}
-
-  \panelheading{Decisiones}
-
-  13 ADR, cada uno con los requisitos a los que responde.
-\end{twocols}
-\end{frame}
-
-% ==========================================================================
-\section{Resultados}
-
-\begin{frame}{Evaluación de la hipótesis}
-\begin{twocols}
-  \panelheading{Conjunto dorado}
-
-  37 casos de dos dominios: 12 con incumplimiento o conflicto introducido y 6 no
-  formalizables, con el veredicto esperado fijado antes de evaluar.
-
-  \panelheading{Referencia}
-
-  Un LLM (GitHub Copilot) que juzga los mismos requisitos con la misma
-  descripción del dominio, sin verificador. Diez ejecuciones de cada uno.
-\nextcol
-  \panelheading{Resultados}
-
-  \begin{tabular}{@{}lrr@{}}
-    \toprule
-    & ReqExec & LLM juez \\
-    \midrule
-    P1 · exactitud & \textbf{100\,\%} & 88\,\% \\
-    P2 · reproducibilidad & \textbf{100\,\%} & 70\,\% \\
-    P3 · sensibilidad & \textbf{100\,\%} & 74\,\% \\
-    P3 · fallos dados por buenos & \textbf{0} & 2,9 \\
-    P4 · tiempo por requisito & 0,13\,s & -- \\
-    \bottomrule
-  \end{tabular}
-
-  \vspace{0.6em}
-  Se cumplen todos los umbrales: la hipótesis se corrobora.
-\end{twocols}
-\end{frame}
-
-\begin{frame}{Dónde se equivoca el LLM solo}
-\begin{twocols}
-  \panelheading{Conflictos que no ve}
-
-  Tres requisitos del hospital se cumplen por separado pero no a la vez. El LLM
-  juez no lo detecta en ninguna de las 10 ejecuciones; ReqExec lo
-  detecta siempre y señala los tres requisitos.
-
-  \panelheading{Incumplimientos que da por buenos}
-
-  «No se entrega medicación sin verificar su código»: nada en el sistema lo
-  impide, pero el LLM juez dice que se cumple en 8 de cada 10 ejecuciones.
-\nextcol
-  \panelheading{Respuestas que cambian}
-
-  Con exactamente el mismo requisito, el LLM juez cambia de veredicto entre
-  ejecuciones en 4 casos de la célula AMR (6 de 10 aciertos).
-
-  \panelheading{Conclusión}
-
-  En ReqExec el LLM solo traduce el requisito; una persona aprueba la traducción
-  y el veredicto lo decide el planificador.
-\end{twocols}
-\end{frame}
-
-\begin{frame}{Conclusiones}
-  \begin{itemize}
-    \item ReqExec convierte requisitos en texto en veredictos reproducibles, cada
-          uno con su evidencia: un plan, un contraejemplo o el subconjunto mínimo
-          en conflicto.
-    \item Con el LLM separado del núcleo determinista, ReqExec acierta el 100\,\%
-          y repite el resultado en todas las ejecuciones; el LLM solo se queda en
-          el 88\,\% de aciertos y el 70\,\% de reproducibilidad.
-    \item Un dominio nuevo se declara con un perfil YAML, sin programar, y el
-          propio LLM puede proponer el borrador.
-    \item Los requisitos entran y salen en ReqIF, SysML v2, OSLC y Excel, y la
-          trazabilidad hasta la evidencia queda en un grafo RDF validado con SHACL.
-    \item \texttt{make all} construye, prueba, documenta y despliega el sistema, y
-          el proyecto se ha gestionado con Scrum en GitHub.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Pruébalo}
-\begin{twocols}
-  \panelheading{En 2 minutos, con Docker}
-
-  \texttt{docker run --rm -p 8000:8000 \textbackslash}\\
-  \texttt{\ \ -e REQEXEC\_LLM\_PROVIDER=copilot \textbackslash}\\
-  \texttt{\ \ -e GH\_TOKEN=<token> \textbackslash}\\
-  \texttt{\ \ ghcr.io/codificandoalonso/reqexec:main}
-
-  \vspace{0.6em}
-  Y abrir \url{http://localhost:8000}.
-
-  \panelheading{Desde el código}
-
-  \texttt{git clone \dots \&\& make all}
-\nextcol
-  \panelheading{Documentación}
-
-  \url{https://codificandoalonso.github.io/ReqExec/}
-
-  \panelheading{Repositorio}
-
-  \url{https://github.com/CodificandoAlonso/ReqExec}
-
-  \vspace{1.5em}
+% ------------------------------------------------------------- 6. arquitectura --
+\begin{frame}{Arquitectura}
+  \pk
   \centering
-  {\ucmframetitlefont\color{uc3mblue} ¡Gracias!}
-\end{twocols}
+  \vspace{2mm}
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[box/.style={draw=uc3mblue, line width=0.9pt, rounded corners=3pt, fill=white,
+                      text width=2.3cm, minimum height=1.3cm, align=center, font=\small},
+                      arr/.style={-{Stealth[length=2.5mm]}, uc3mblue, line width=1.1pt}]
+    \node[box] (t) at (0,0) {Requisito en texto};
+    \node[box] (ia) at (3,0) {IA\\{\scriptsize GitHub Copilot SDK}};
+    \node[box] (f) at (6,0) {Ficha propuesta};
+    \node[box, fill=uc3mblue, text=white, font=\small\bfseries] (ok) at (9,0) {Aprobación de una persona};
+    \node[box] (p) at (12,0) {Problema PDDL};
+    \node[box] (pl) at (15,0) {Planificador\\{\scriptsize Fast Downward}};
+    \node[box] (v) at (18,0) {Resultado y prueba validada};
+    \node[box, text width=3.2cm] (perfil) at (12,-2.4) {Descripción del sistema\\{\scriptsize fichero YAML, sin código}};
+    \foreach \a/\b in {t/ia, ia/f, f/ok, ok/p, p/pl, pl/v} \draw[arr] (\a) -- (\b);
+    \draw[arr] (perfil) -- (p);
+    \draw[arr, dashed] (perfil.west) -| (ia.south) node[pos=0.25, below, font=\scriptsize, text=bodygray] {vocabulario permitido};
+    \begin{scope}[on background layer]
+      \node[fill=softblue, rounded corners=6pt, fit=(t)(f), inner sep=10pt, yshift=6pt] (zona1) {};
+      \node[fill=gray!10, rounded corners=6pt, fit=(p)(v), inner sep=10pt, yshift=6pt] (zona2) {};
+    \end{scope}
+    \node[anchor=south, font=\small\bfseries, text=uc3mblue] at (zona1.north) {Con IA: puede variar};
+    \node[anchor=south, font=\small\bfseries, text=inkdark] at (zona2.north) {Sin IA: siempre igual};
+  \end{tikzpicture}}
+
+  \vspace{5mm}
+  \raggedright
+  PDDL es el lenguaje estándar de la planificación automática. Con la misma ficha aprobada,
+  el resultado y su prueba salen siempre iguales, y cada plan se valida antes de mostrarlo.
+\end{frame}
+
+% ------------------------------------------------------ 7. solución tecnológica --
+\begin{frame}{Solución tecnológica}
+  \pk
+  \vspace{2mm}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[layer/.style={draw=uc3mblue, line width=0.8pt, rounded corners=3pt,
+                      minimum width=13.4cm, minimum height=0.95cm, inner sep=4pt},
+                      lab/.style={anchor=west, font=\bfseries\small, text=uc3mblue},
+                      txt/.style={anchor=west, font=\small}]
+    \node[layer, fill=white] at (0,0) {};
+    \node[lab] at (-6.5,0) {Uso};
+    \node[txt] at (-4.6,0) {Web de la demo, API REST con OpenAPI y línea de comandos};
+    \node[layer, fill=white] at (0,-1.15) {};
+    \node[lab] at (-6.5,-1.15) {IA};
+    \node[txt] at (-4.6,-1.15) {GitHub Copilot SDK: cuenta de Copilot o clave propia de OpenAI, Anthropic o Azure};
+    \node[layer, fill=softblue] at (0,-2.3) {};
+    \node[lab] at (-6.5,-2.3) {Núcleo};
+    \node[txt] at (-4.6,-2.3) {Python: traducción de la ficha a PDDL, planificador Fast Downward y validación del plan};
+    \node[layer, fill=white] at (0,-3.45) {};
+    \node[lab] at (-6.5,-3.45) {Formatos};
+    \node[txt] at (-4.6,-3.45) {Excel, ReqIF, SysML v2, OSLC y un grafo RDF con el rastro de cada resultado};
+    \node[layer, fill=white] at (0,-4.6) {};
+    \node[lab] at (-6.5,-4.6) {Entrega};
+    \node[txt] at (-4.6,-4.6) {Docker, GitHub Actions (pruebas y despliegue) y la documentación en GitHub Pages};
+  \end{tikzpicture}}
+\end{frame}
+
+% ---------------------------------------------------------- 8. demo: escenario --
+\begin{frame}{Demo: el robot de la célula de fabricación}
+  \pk
+  \begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\ucmbodysetup
+    El robot recoge una pieza en S1, la inspecciona en QC y la entrega en S2.
+
+    Sale del cargador con un 70\,\% de batería y cada trayecto gasta un 10\,\%.
+
+    Por Z1 no puede pasar, porque la puerta está abierta.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.63\linewidth}\vspace{12mm}
+    \centering
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}
+      \celda
+      \node[circle, fill=uc3mblue, text=white, font=\bfseries\small, inner sep=2pt] at (-0.45,0.55) {R};
+      \fill[brown!70!black] (2.85,0.4) rectangle (3.1,0.65);
+      \node[font=\scriptsize, text=bodygray] at (3.6,0.55) {pieza};
+    \end{tikzpicture}}
+  \end{minipage}
+\end{frame}
+
+% ---------------------------------------------------------- 9. demo: verificar --
+\begin{frame}{Demo: un resultado para cada requisito}
+  \pk
+  \begin{minipage}[t]{0.37\linewidth}\vspace{0pt}\ucmbodysetup
+    Ocho requisitos de ejemplo, ya aprobados. Un clic en «Verificar todo» y
+    cada uno recibe su resultado.
+
+    Seis se cumplen y uno se incumple. «La interfaz debe ser intuitiva» queda
+    marcado como no formalizable: no hay forma objetiva de comprobarlo.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{demo-lista}
+  \end{minipage}
+\end{frame}
+
+% ------------------------------------------------------ 10. demo: contraejemplo --
+\begin{frame}{Demo: cómo se incumple un requisito}
+  \pk
+  \begin{minipage}[t]{0.30\linewidth}\vspace{0pt}\ucmbodysetup
+    «No se entregan piezas sin inspeccionar» se incumple.
+
+    El planificador encuentra cómo: el robot pasa por QC sin inspeccionar y
+    deja la pieza en S2.
+
+    En la web, ese recorrido se reproduce paso a paso sobre el mapa.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.67\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{demo-contraejemplo}
+  \end{minipage}
+\end{frame}
+
+% ------------------------------------------------------ 11. demo: conflicto --
+\begin{frame}{Demo: requisitos que chocan entre sí}
+  \pk
+  \begin{minipage}[t]{0.43\linewidth}\vspace{0pt}\ucmbodysetup
+    Entregar la pieza, mantener la batería por encima del 60\,\% y no cargar
+    durante la misión. Por separado se cumplen los tres; juntos, no.
+
+    \vspace{2mm}
+    \centering
+    \begin{tikzpicture}[font=\scriptsize]
+      \foreach \v/\l [count=\i] in {7/salida, 6/S1, 5/QC, 4/S2} {
+        \pgfmathsetmacro{\x}{(\i-1)*1.25}
+        \draw[line width=0.8pt] (\x,0) rectangle ++(0.7,2.0);
+        \fill[uc3mblue] (\x+0.15,1.95) rectangle ++(0.4,0.12);
+        \ifnum\v<7 \fill[badred!80] (\x+0.06,0.06) rectangle ++(0.58,{\v*0.188});
+        \else \fill[okgreen!80] (\x+0.06,0.06) rectangle ++(0.58,{\v*0.188}); \fi
+        \node[font=\bfseries\scriptsize] at (\x+0.35,2.35) {\v0\,\%};
+        \node at (\x+0.35,-0.3) {\l};
+      }
+      \draw[dashed, badred, thick] (-0.2,1.13) -- (4.6,1.13) node[right, align=left] {60\,\%};
+    \end{tikzpicture}
+
+    \raggedright
+    Sin cargar, la batería acaba en el 40\,\%. ReqExec señala exactamente esos
+    tres requisitos.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.53\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{demo-conflicto}
+  \end{minipage}
+\end{frame}
+
+% --------------------------------------------------- 12. demo: requisito nuevo --
+\begin{frame}{Demo: un requisito nuevo}
+  \pk
+  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\ucmbodysetup
+    {\bfseries 1.} Se escribe en español: «El robot nunca debe llegar a la
+    estación S2». La IA propone la ficha y queda pendiente de aprobar.
+
+    \includegraphics[width=\linewidth]{demo-formalizado}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\ucmbodysetup
+    {\bfseries 2.} Una persona la aprueba y se comprueba: el robot sí puede
+    llegar a S2, así que el requisito se incumple.
+
+    \includegraphics[width=\linewidth]{demo-nuevo-incumple}
+  \end{minipage}
+\end{frame}
+
+% ------------------------------------------------------- 13. demo: hospital --
+\begin{frame}{Demo: otro sistema, sin programar}
+  \pk
+  \begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\ucmbodysetup
+    Un robot que reparte medicación y muestras en un hospital.
+
+    El sistema se describe en un fichero de texto: qué lugares hay, qué
+    objetos y qué puede hacer el robot. No hace falta escribir código.
+
+    Para un sistema nuevo, la IA puede proponer esa descripción a partir de los
+    documentos de la empresa, y una persona la revisa.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.64\linewidth}\vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{demo-hospital}
+  \end{minipage}
+\end{frame}
+
+% ---------------------------------------------------------- 14. estándares --
+\begin{frame}{Encaja con las herramientas de la empresa}
+  \pk
+  \begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\ucmbodysetup
+    Los requisitos entran y salen en formatos estándar, sin perder ningún
+    atributo.
+
+    Cada resultado queda enlazado con el requisito del que sale, en un grafo
+    que se puede consultar.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.64\linewidth}\vspace{2mm}
+    \centering
+    \begin{tikzpicture}[sat/.style={draw=uc3mblue, line width=0.8pt, rounded corners=3pt, fill=white,
+                        text width=2.7cm, minimum height=1.0cm, align=center, font=\small}]
+      \node[circle, fill=uc3mblue, text=white, font=\bfseries, minimum size=1.9cm] (c) at (0,0) {ReqExec};
+      \node[sat] (n1) at (90:2.95) {Excel y CSV\\\scriptsize plantilla con desplegables};
+      \node[sat] (n2) at (30:2.95) {DOORS y otras\\\scriptsize formato ReqIF};
+      \node[sat] (n3) at (-30:2.95) {Modelos\\\scriptsize SysML v2};
+      \node[sat] (n4) at (-90:2.95) {Repositorios\\\scriptsize OSLC};
+      \node[sat] (n5) at (-150:2.95) {Web y API REST\\\scriptsize OpenAPI};
+      \node[sat] (n6) at (150:2.95) {Grafo de trazabilidad\\\scriptsize RDF validado con SHACL};
+      \foreach \i in {1,...,6} \draw[uc3mblue, line width=0.9pt] (c) -- (n\i);
+    \end{tikzpicture}
+  \end{minipage}
+\end{frame}
+
+% ------------------------------------------------------------ 15. resultados --
+\begin{frame}{¿Acierta más que la IA sola?}
+  \pk
+  \begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\ucmbodysetup
+    Preparamos 37 requisitos de prueba de los dos sistemas y decidimos de
+    antemano la respuesta correcta de cada uno. En 12 metimos un error a
+    propósito.
+
+    ReqExec y GitHub Copilot respondieron diez veces cada uno.
+
+    Cada comprobación de ReqExec tarda 0,13\,s de media.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.62\linewidth}\vspace{2mm}
+    \centering
+    \begin{tikzpicture}[font=\small]
+      \foreach \lab/\a/\b [count=\i] in {{Aciertos}/100/88, {Misma respuesta\\en las 10 veces}/100/70,
+                                         {Errores\\encontrados}/100/74} {
+        \pgfmathsetmacro{\x}{(\i-1)*2.9}
+        \fill[uc3mblue] (\x,0) rectangle ++(0.9,{\a*0.038});
+        \fill[uc3mlight] (\x+1.0,0) rectangle ++(0.9,{\b*0.038});
+        \node[above, font=\bfseries\small] at (\x+0.45,{\a*0.038}) {\a\,\%};
+        \node[above, font=\bfseries\small] at (\x+1.45,{\b*0.038}) {\b\,\%};
+        \node[below, align=center] at (\x+0.95,0) {\lab};
+      }
+      \draw[thick, bodygray] (-0.3,0) -- (8.0,0);
+      \fill[uc3mblue] (1.2,5.0) rectangle ++(0.35,0.35); \node[anchor=west] at (1.6,5.17) {ReqExec};
+      \fill[uc3mlight] (3.9,5.0) rectangle ++(0.35,0.35); \node[anchor=west] at (4.3,5.17) {IA sola};
+    \end{tikzpicture}
+  \end{minipage}
+\end{frame}
+
+% -------------------------------------------------------- 16. dónde falla la IA --
+\begin{frame}{Dónde se equivoca la IA sola}
+  \pk
+  \vspace{4mm}
+  \centering
+  \begin{tikzpicture}[lab/.style={anchor=east, text width=6.2cm, align=right, font=\small}]
+    \node[lab] at (-0.2,0) {Tres requisitos del hospital que no se pueden cumplir a la vez};
+    \node[anchor=west] at (0,0) {\intentos{0,0,0,0,0,0,0,0,0,0}};
+    \node[lab] at (-0.2,-1.2) {«No se entrega medicación sin verificar su código de barras»};
+    \node[anchor=west] at (0,-1.2) {\intentos{0,0,0,0,1,0,0,0,1,0}};
+    \node[lab] at (-0.2,-2.4) {«No se entregan piezas sin inspeccionar»};
+    \node[anchor=west] at (0,-2.4) {\intentos{1,1,0,1,0,0,1,0,1,1}};
+    \draw[bodygray] (-6.6,-3.15) -- (5.6,-3.15);
+    \node[lab, font=\small\bfseries] at (-0.2,-3.9) {ReqExec, en los tres casos};
+    \node[anchor=west] at (0,-3.9) {\intentos{1,1,1,1,1,1,1,1,1,1}};
+    \node[font=\small, text=bodygray] at (2.75,1.0) {10 intentos de la IA sola};
+  \end{tikzpicture}
+
+  \vspace{6mm}
+  \raggedright
+  La IA sola no ve nunca el choque entre los requisitos del hospital. Y en 8 de cada 10
+  intentos asegura que no se puede entregar medicación sin escanear, cuando el robot sí puede.
+\end{frame}
+
+% --------------------------------------------------------------- 17. proceso --
+\begin{frame}{Cómo lo hemos construido}
+  \pk
+  \vspace{1mm}
+  \begin{tikzpicture}[sp/.style={draw=uc3mblue, line width=0.8pt, rounded corners=3pt, fill=softblue,
+                      text width=2.75cm, minimum height=1.45cm, align=center, font=\scriptsize},
+                      ci/.style={draw=uc3mblue, line width=0.8pt, rounded corners=3pt, fill=white,
+                      text width=2.0cm, minimum height=1.15cm, align=center, font=\scriptsize},
+                      arr/.style={-{Stealth[length=2mm]}, uc3mblue, line width=1pt}]
+    \node[font=\small\bfseries, anchor=west, text=inkdark] at (-1.5,1.05) {Scrum en GitHub: 4 sprints y 26 historias, cada una con responsable, rama y pull request};
+    \node[sp] (s1) at (0,0) {{\bfseries Sprint 1}\\Planteamiento\\y diseño\\[1pt]{\color{bodygray}22 oct -- 4 nov}};
+    \node[sp] (s2) at (3.05,0) {{\bfseries Sprint 2}\\Núcleo que\\comprueba\\[1pt]{\color{bodygray}5 -- 18 nov}};
+    \node[sp] (s3) at (6.1,0) {{\bfseries Sprint 3}\\Formatos, web\\y despliegue\\[1pt]{\color{bodygray}19 nov -- 2 dic}};
+    \node[sp] (s4) at (9.15,0) {{\bfseries Sprint 4}\\Evaluación y\\documentación\\[1pt]{\color{bodygray}3 -- 6 dic}};
+    \foreach \i/\j in {1/2,2/3,3/4} \draw[arr] (s\i) -- (s\j);
+    \node[font=\small\bfseries, anchor=west, text=inkdark] at (-1.5,-1.35) {Cada cambio pasa solo por la misma cadena};
+    \node[ci] (c1) at (0,-2.45) {Pull request};
+    \node[ci] (c2) at (2.45,-2.45) {168 pruebas\\automáticas\\(92\,\% del código)};
+    \node[ci] (c3) at (4.9,-2.45) {\texttt{make all} en una\\máquina limpia};
+    \node[ci] (c4) at (7.35,-2.45) {Imagen Docker y\\web publicadas};
+    \foreach \i/\j in {1/2,2/3,3/4} \draw[arr] (c\i) -- (c\j);
+    \node at (10.0,-2.45) {\qrcode[height=1.75cm]{https://codificandoalonso.github.io/ReqExec/}};
+    \node[font=\scriptsize, text=bodygray, align=center] at (10.0,-3.6) {documentación y\\cómo desplegarlo};
+  \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------- 18. pregunta 1 --
+\begin{frame}{Pregunta 1 · El papel de los agentes}
+  \pk
+\begin{tworows}
+  {\color{bodygray}¿Cuál será el rol de los agentes de IA en el ciclo de vida de la ingeniería
+  del software y de sistemas?}
+
+  \vspace{2mm}
+  Los agentes van a hacer buena parte del trabajo de cada fase, de los requisitos a las
+  pruebas, pero como una propuesta que alguien revisa. Su resultado depende del modelo, del
+  prompt, de las herramientas y del presupuesto (MOSAICO D2.3), y en nuestra evaluación
+  Copilot solo repitió su respuesta en el 70\,\% de los casos. Por eso los colocamos antes de
+  una aprobación humana y de comprobaciones deterministas que dejan evidencia.
+\nextrow
+  \centering
+  \begin{tikzpicture}[ph/.style={draw=uc3mblue, line width=0.8pt, fill=softblue, rounded corners=3pt,
+                      minimum width=2.2cm, minimum height=0.8cm, font=\small},
+                      arr/.style={-{Stealth[length=2mm]}, uc3mblue, line width=0.9pt}]
+    \node[ph] (f1) at (0,0) {Requisitos};
+    \node[ph] (f2) at (2.6,0) {Diseño};
+    \node[ph] (f3) at (5.2,0) {Código};
+    \node[ph] (f4) at (7.8,0) {Pruebas};
+    \node[ph] (f5) at (10.4,0) {Operación};
+    \foreach \i in {1,...,5} \node[font=\scriptsize, text=uc3mblue, above=1pt of f\i] {\faMagic\ el agente propone};
+    \node[draw=inkdark, fill=gray!10, rounded corners=3pt, minimum width=12.6cm, minimum height=0.75cm,
+          font=\small] (rev) at (5.2,-1.35) {\faUserCheck\ una persona aprueba \quad + \quad \faCogs\ una comprobación determinista deja la prueba};
+    \foreach \i in {1,...,5} \draw[arr] (f\i) -- (f\i |- rev.north);
+  \end{tikzpicture}
+\end{tworows}
+\end{frame}
+
+% ------------------------------------------------------------- 19. pregunta 2 --
+\begin{frame}{Pregunta 2 · ¿Para qué Scrum?}
+  \pk
+\begin{tworows}
+  {\color{bodygray}Asumiendo que la codificación está solventada, ¿por y para qué se debería
+  utilizar una metodología tipo Scrum?}
+
+  \vspace{2mm}
+  Si programar deja de ser lo costoso, lo difícil pasa a ser decidir qué construir y comprobar
+  que sirve. Scrum organiza eso: un backlog ordenado por valor, una revisión con quien usa el
+  producto en cada sprint y una retrospectiva para cambiar la forma de trabajar (Scrum Manager,
+  2026). También deja claro quién responde de cada entrega cuando parte la hace un agente, y
+  fija la definición de terminado que el código generado tiene que pasar.
+\nextrow
+  \centering
+  \begin{tikzpicture}[ev/.style={draw=uc3mblue, line width=0.8pt, fill=white, rounded corners=3pt,
+                      text width=2.7cm, minimum height=1.0cm, align=center, font=\small},
+                      arr/.style={-{Stealth[length=2mm]}, uc3mblue, line width=1pt}]
+    \node[ev, fill=softblue] (b) at (0,0) {\faUsers\ Backlog\\{\scriptsize qué construir}};
+    \node[ev] (s) at (3.6,0) {\faMagic\ Sprint\\{\scriptsize los agentes construyen}};
+    \node[ev, fill=softblue] (r) at (7.2,0) {\faUsers\ Revisión\\{\scriptsize ¿sirve lo construido?}};
+    \node[ev, fill=softblue] (t) at (10.8,0) {\faUsers\ Retrospectiva\\{\scriptsize cómo trabajamos}};
+    \draw[arr] (b) -- (s); \draw[arr] (s) -- (r); \draw[arr] (r) -- (t);
+    \draw[arr] (t.south) -- ++(0,-0.45) -| (b.south);
+    \node[font=\scriptsize, text=bodygray] at (5.4,-1.35) {en azul, las decisiones que siguen siendo de las personas};
+  \end{tikzpicture}
+\end{tworows}
+\end{frame}
+
+% ------------------------------------------------------------- 20. pregunta 3 --
+\begin{frame}{Pregunta 3 · Tres elementos y su medida}
+  \pk
+\begin{tworows}
+  {\color{bodygray}¿Cuáles son los tres elementos más relevantes de un proceso de ingeniería
+  basado en IA y agentes, y cómo se miden?}
+
+  \vspace{2mm}
+  (1) Una especificación revisada por personas, con el criterio de aceptación fijado antes de
+  ejecutar; se mide con el porcentaje de aciertos frente a respuestas decididas de antemano.
+  (2) Ejecuciones reproducibles y trazables, guardando modelo, prompt, herramientas y
+  evidencia; se mide repitiendo cada tarea y contando cuántas veces sale lo mismo. (3) Una
+  verificación independiente del agente; se mide con los errores que se cuelan y con el tiempo
+  y el coste por tarea, que hoy casi ningún benchmark registra (MOSAICO D2.3).
+\nextrow
+  \centering
+  \begin{tikzpicture}[el/.style={draw=uc3mblue, line width=0.8pt, fill=softblue, rounded corners=3pt,
+                      text width=3.6cm, minimum height=1.45cm, align=center, font=\small}]
+    \node[el] (a) at (0,0) {{\bfseries 1. Especificación}\\{\scriptsize\% de aciertos}\\[1pt]{\color{okgreen}\bfseries ReqExec: 100\,\%}};
+    \node[el] (b) at (4.4,0) {{\bfseries 2. Reproducibilidad}\\{\scriptsize misma respuesta en 10 intentos}\\[1pt]{\color{okgreen}\bfseries ReqExec: 10 de 10}};
+    \node[el] (c) at (8.8,0) {{\bfseries 3. Verificación}\\{\scriptsize errores colados · tiempo}\\[1pt]{\color{okgreen}\bfseries ReqExec: 0 · 0,13\,s}};
+  \end{tikzpicture}
+\end{tworows}
 \end{frame}
 
 \end{document}
