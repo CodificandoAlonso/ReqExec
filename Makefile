@@ -78,7 +78,8 @@ eval-judge: ## Graba las respuestas del LLM juez (necesita un LLM real) y evalú
 .PHONY: docs
 docs: trace quality eval ## Genera la documentación en build/docs
 	$(RUN) python -c "import json; from reqexec.api import app; print(json.dumps(app.openapi(), indent=2, ensure_ascii=False))" > build/docs/openapi.json
-	REQEXEC_LLM_PROVIDER=replay REQEXEC_LLM_RECORD= $(RUN) reqexec verify --report build/docs/informe-demo.html > build/docs/demo.txt
+	REQEXEC_LLM_PROVIDER=replay REQEXEC_LLM_RECORD= $(RUN) reqexec verify --report build/docs/informe-demo.html \
+	    --trace build/docs/trazabilidad-demo.ttl > build/docs/demo.txt
 	@echo "Documentación generada en build/docs/"
 
 .PHONY: demo
