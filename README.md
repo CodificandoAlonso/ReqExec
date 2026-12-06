@@ -23,6 +23,7 @@ make demo       # verifica los requisitos de ejemplo en consola y genera build/r
 make run        # API + web en http://127.0.0.1:8000  (Inicio: abre una demo)
 make demo-live  # demo 3 en consola: dominio y requisitos desde documentos (LLM real)
 make demo-sysml # requisitos desde un repositorio SysML v2 real (Pilot Implementation, Docker)
+make eval       # evaluación de la hipótesis (P1–P4) con el conjunto dorado
 make check      # lint, tipos, pruebas con cobertura y trazabilidad (lo mismo que la CI)
 make all        # comando único: instala, comprueba, documenta, construye la imagen,
                 # la despliega en Docker y comprueba que responde
