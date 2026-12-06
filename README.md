@@ -196,6 +196,9 @@ Dockerfile            imagen de la API + web
 
 ## Documentación
 
+Publicada en **<https://codificandoalonso.github.io/ReqExec/>** (se regenera en cada push a
+`main`; en local, `make site`).
+
 - [Requisitos del sistema](docs/requisitos.md) y [arquitectura](docs/arquitectura.md)
 - [Decisiones de arquitectura (ADR)](docs/adr/README.md)
 - [Hoja de ruta: qué queda por hacer](docs/ROADMAP.md)

@@ -82,6 +82,11 @@ docs: trace quality eval ## Genera la documentación en build/docs
 	    --trace build/docs/trazabilidad-demo.ttl > build/docs/demo.txt
 	@echo "Documentación generada en build/docs/"
 
+.PHONY: site
+site: docs ## Web de la documentación en build/site (la que se publica en GitHub Pages)
+	rm -rf docs/generado && cp -r build/docs docs/generado
+	NO_MKDOCS_2_WARNING=1 $(RUN) mkdocs build --site-dir build/site
+
 .PHONY: demo
 demo: ## Verifica los requisitos de ejemplo en consola y genera build/report.html
 	$(RUN) reqexec demo

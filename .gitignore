@@ -13,6 +13,7 @@ htmlcov/
 # Salidas generadas (make docs, make demo, make package)
 build/
 dist/
+docs/generado/
 
 # Secretos: las credenciales van en variables de entorno, nunca en el repositorio
 .env

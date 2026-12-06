@@ -6,8 +6,7 @@
 # expected: veredicto esperado (oráculo de las pruebas).
 # Conflictos del conjunto (política 'source'):
 #   - Con todos: HOS-001 + HOS-002 + HOS-007. El verificador del núcleo aplica la cota de pasos
-#     al plan CONJUNTO de todas las misiones (14 acciones > 8). Es la semántica actual del
-#     núcleo y se respeta a propósito; ver «Limitaciones» en el README.
+#     al plan CONJUNTO de todas las misiones (14 acciones > 8): es la semántica del núcleo.
 #   - Sin HOS-007: HOS-001 + HOS-002 + HOS-005 + HOS-006 (las dos misiones juntas gastan 8
 #     tramos; sin cargar no se puede mantener la batería >= 40 %).
 

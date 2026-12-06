@@ -40,6 +40,7 @@ make demo      # verificación de los ejemplos en consola
 make demo-live # demo 3: el LLM propone el perfil y formaliza (necesita un LLM real)
 make run       # web en http://127.0.0.1:8000
 make eval      # evaluación de la hipótesis (P1–P4) con el conjunto dorado
+make site      # web de la documentación en build/site (se publica en GitHub Pages)
 make check     # OBLIGATORIO antes de cada push: lint, mypy, pytest (cobertura ≥ 80 %) y trazabilidad
 make format    # arregla el formato
 ```
@@ -76,7 +77,8 @@ Todo funciona sin red: el LLM está en modo `replay` (respuestas grabadas) salvo
 | `examples/golden/` | Conjunto dorado (`golden.yaml`, veredictos fijados antes de evaluar) y respuestas grabadas del LLM juez (`llm-judge.yaml`) |
 | `tests/` | Pruebas; `test_examples.py` es el oráculo funcional de la demo |
 | `scripts/trazabilidad.py` | Matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas (`make trace`) |
-| `Makefile`, `Dockerfile`, `.github/workflows/` | Comando único, imagen y CI/CD (`ci.yml`, `release.yml`) |
+| `Makefile`, `Dockerfile`, `.github/workflows/` | Comando único, imagen y CI/CD (`ci.yml`, que también publica la web, y `release.yml`) |
+| `mkdocs.yml`, `docs/index.md` | Web de la documentación (MkDocs Material); la portada explica cómo desplegar |
 | `docs/` | `requisitos.md`, `arquitectura.md`, `adr/`, `ROADMAP.md`, `proceso/`, `archivo/` |
 
 ## Reglas del núcleo (no las rompas)

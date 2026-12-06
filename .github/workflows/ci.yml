@@ -52,3 +52,27 @@ jobs:
             docker tag reqexec:local "$IMAGE:$tag"
             docker push "$IMAGE:$tag"
           done
+
+  # Documentación en GitHub Pages (https://codificandoalonso.github.io/ReqExec/), generada con
+  # make site en cada push a main.
+  pages:
+    name: pages (documentación en GitHub Pages)
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: make install
+      - run: make site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -365,7 +365,7 @@ Artículos (IEEE, últimos años) y cómo han influido:
 
 | Referencia | Influencia en el diseño |
 |---|---|
-| Menghi, Tsigkanis, Pelliccione, Ghezzi, Berger, *Specification Patterns for Robotic Missions*, IEEE TSE 47(10), 2021. doi:10.1109/TSE.2019.2945329 | Los patrones de misión son independientes del dominio → el vocabulario también debe serlo (núcleo universal) |
+| Menghi, Tsigkanos, Pelliccione, Ghezzi, Berger, *Specification Patterns for Robotic Missions*, IEEE TSE 47(10), 2021. doi:10.1109/TSE.2019.2945329 | Los patrones de misión son independientes del dominio → el vocabulario también debe serlo (núcleo universal) |
 | Olszewska et al., *Ontology for autonomous robotics*, IEEE RO-MAN 2017. doi:10.1109/ROMAN.2017.8172300 | Base de IEEE 1872.2: estratificación núcleo → dominio |
 | Nabizada et al., *Integrating AI Planning Semantics into SysML System Models for Automated PDDL File Generation*, IEEE ETFA 2025. doi:10.1109/ETFA65518.2025.11205663 | Enlazar modelos de ingeniería (SysML) con planificación PDDL |
 | Nabizada et al., *From Capability Models to Automated Planning: An AAS-Native Approach for Automatic PDDL Generation*, IEEE CASE 2026. doi:10.1109/CASE69030.2026.11704427 | Capacidades como concepto central del que se deriva el modelo de planificación (`Capability`, `perform`) |
@@ -378,37 +378,8 @@ Artículos (IEEE, últimos años) y cómo han influido:
 | *Fine-Grained Task Planning for Service Robots Based on Object Ontology Knowledge via LLMs*, IEEE RA-L 2024. doi:10.1109/LRA.2024.3412593 | Ontología de objetos como contexto del LLM para planificar (`describe()` del perfil) |
 | Mavin et al., *Easy Approach to Requirements Syntax (EARS)*, IEEE RE 2009 | Campo `ears` del modelo canónico |
 
-Nota honesta: las referencias se han localizado y comprobado por sus metadatos (Crossref /
-IEEE Xplore: título, autores, DOI); no he tenido acceso al texto completo de todas, así que su
-influencia se describe a nivel conceptual. Los alineamientos con CORA/AuR son propuestas: los
-textos normativos IEEE son de pago y conviene revisarlos antes de declarar conformidad.
+## Grafo de trazabilidad (RF-13)
 
-## Limitaciones
-
-- **Conectores de red** probados con servidores simulados y un volcado JSON **sintético** de
-  la SysML v2 API (construido con las propiedades de la especificación, no capturado de un
-  servidor real). Antes de producción: probar contra la herramienta MBSE y contra DOORS Next
-  (su autenticación Jazz/OAuth no está implementada; sí *Bearer* y *Basic*).
-- **SysML v2**: lector de subconjunto; no valida semántica. Recomendado: validar los `.sysml`
-  exportados con la *Pilot Implementation* de la OMG en la CI.
-- **ReqIF**: el texto se importa como texto plano (sin formato XHTML ni imágenes); las líneas
-  en blanco del enunciado no se conservan.
-- **Hallazgo sobre la semántica del núcleo** (se respeta a propósito, no se ha cambiado): en la
-  comprobación de consistencia, una cota de pasos (`STEP_BOUND`) de una misión se aplica al
-  plan **conjunto** de todas las misiones. Con varias misiones (perfil hospital) aparece el
-  conflicto HOS-001 + HOS-002 + HOS-007 aunque cada misión por separado cumpla su cota. Se
-  propone al equipo decidir si la cota debe ser por misión.
-- **Núcleo v1**: un único recurso por perfil, invariantes globales a todos los agentes, sin
-  acciones temporales ni numéricas (PDDL 2.1). El cuantificador `of: "*"` solo existe en SAFETY
-  («ningún objeto…»); no hay «todos los objetos» en misiones ni invariantes.
-- **Web de la demo**: el mapa de evidencia (`/api/domain/map` y la traza de
-  `/api/results/{id}/plan`) se dibuja con cualquier dominio, pero solo muestra el primer agente
-  del escenario y coloca las zonas por capas (distancia al robot), sin evitar cruces en
-  topologías grandes. Los nombres de más de 14 caracteres se recortan en el mapa (el nombre
-  completo sale al pasar el ratón).
-- **Propuesta de perfil**: cada documento se trunca a 20 000 caracteres y la propuesta necesita
-  un LLM real (no hay modo replay; el YAML guardado hace de grabación).
-- **Grafo de trazabilidad (RF-13)**: `reqexec verify --trace grafo.ttl` exporta la cadena
-  requisito → IR → problema → veredicto → plan en Turtle (OSLC RM/QM y PROV-O), validada con las
-  formas SHACL de `src/reqexec/trace-shapes.ttl`; `trace.chain` la recorre con SPARQL. No hay
-  todavía ruta en la API ni botón en la web.
+`reqexec verify --trace grafo.ttl` exporta la cadena requisito → IR → problema → veredicto →
+plan en Turtle (OSLC RM/QM y PROV-O), validada con las formas SHACL de
+`src/reqexec/trace-shapes.ttl`; `trace.chain` la recorre con SPARQL.
