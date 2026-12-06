@@ -102,6 +102,12 @@ def cmd_verify(args: argparse.Namespace) -> int:
         Path(args.report).parent.mkdir(parents=True, exist_ok=True)
         Path(args.report).write_text(render_report(ws), encoding="utf-8")
         print(f"\nInforme: {args.report}")
+    if args.trace:
+        from reqexec.trace import trace_graph
+
+        Path(args.trace).parent.mkdir(parents=True, exist_ok=True)
+        trace_graph(ws).serialize(args.trace, format="turtle")
+        print(f"Grafo de trazabilidad (Turtle): {args.trace}")
     if args.library:
         from reqexec.bridge import export_workspace
         from reqexec.sources.library import RequirementLibrary
@@ -272,11 +278,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--no-llm", action="store_true", help="No formalizar los que no traen IR")
     p.add_argument("--report", help="Escribe un informe HTML en esta ruta")
     p.add_argument("--library", help="Registrar requisitos y evidencias en esta biblioteca .db")
+    p.add_argument("--trace", help="Escribe el grafo RDF de trazabilidad (Turtle) en esta ruta")
     p.set_defaults(func=cmd_verify)
 
     p = sub.add_parser("demo", help="Verifica los requisitos de ejemplo y genera el informe")
     p.set_defaults(
-        func=cmd_verify, file=str(EXAMPLES), report="build/report.html", profile=None, library=None
+        func=cmd_verify,
+        file=str(EXAMPLES),
+        report="build/report.html",
+        profile=None,
+        library=None,
+        trace=None,
     )
 
     p = sub.add_parser("formalize", help="Formaliza un requisito y muestra su IR")
