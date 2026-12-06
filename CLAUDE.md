@@ -65,6 +65,7 @@ Todo funciona sin red: el LLM está en modo `replay` (respuestas grabadas) salvo
 | `src/reqexec/bridge.py` | Registros → `Workspace` con política de aprobación (`never`/`source`/`all`) |
 | `src/reqexec/sources/` | Orígenes por URI: Excel/CSV, ReqIF, SysML v2, SysML v2 API, OSLC RM, biblioteca SQLite |
 | `src/reqexec/ontology/` | Dominio: núcleo (`core.yaml`, `core-v1.pddl`) + perfil; condición → átomo, validación e IR → problema PDDL (`UniversalDomain`) |
+| `src/reqexec/trace.py`, `trace-shapes.ttl` | Grafo RDF de trazabilidad (OSLC RM/QM + PROV-O), validado con SHACL y consultado con SPARQL (`reqexec verify --trace`) |
 | `src/reqexec/evaluation.py` | Evaluación de la hipótesis (OE5): P1–P4 de ReqExec frente a un LLM juez sobre el conjunto dorado (`make eval`) |
 | `src/reqexec/examples.py` | Genera los ejemplos en todos los formatos (`make examples`); no se editan a mano |
 | `domains/amr-cell/` | Perfil de la célula AMR de la demo |
