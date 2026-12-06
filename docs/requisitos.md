@@ -27,7 +27,7 @@ La matriz Requisitos ↔ ADR ↔ Componentes ↔ Pruebas se genera con `make doc
 | RF-10 | El sistema expone sus funciones en una API REST descrita en OpenAPI y en una web para la demo. | Prueba de API | Hecho |
 | RF-11 | El sistema exporta cada requisito aprobado como elemento SysML v2 textual. | Prueba unitaria | Hecho |
 | RF-12 | El sistema importa y exporta requisitos en ReqIF. | Prueba funcional | Hecho |
-| RF-13 | El sistema registra requisitos, IR, veredictos y evidencias en un grafo RDF (OSLC RM/QM). | Prueba unitaria | Pendiente |
+| RF-13 | El sistema registra requisitos, IR, veredictos y evidencias en un grafo RDF (OSLC RM/QM). | Prueba unitaria (SHACL sin violaciones y consulta SPARQL de la cadena) | Hecho |
 | RF-14 | El sistema importa y exporta requisitos en formatos estándar (Excel/CSV con plantilla, ReqIF, SysML v2) a través de un modelo canónico con los atributos de ISO/IEC/IEEE 29148, sin pérdida de atributos. | Pruebas de equivalencia entre formatos | Hecho |
 | RF-15 | El sistema carga requisitos desde repositorios estándar (SysML v2 API & Services, OSLC RM 2.0) y desde una biblioteca local versionada con líneas base y evidencias. | Pruebas con servidores simulados y biblioteca; prueba contra la Pilot Implementation de la OMG (`make demo-sysml`) | Hecho |
 | RF-16 | Los dominios se definen como perfiles declarativos de un núcleo ontológico universal (alineado con IEEE 1872), sin PDDL ni código por dominio. | Oráculo de la demo con el perfil amr-cell y segundo dominio | Hecho |
