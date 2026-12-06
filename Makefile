@@ -87,6 +87,12 @@ site: docs ## Web de la documentación en build/site (la que se publica en GitHu
 	rm -rf docs/generado && cp -r build/docs docs/generado
 	NO_MKDOCS_2_WARNING=1 $(RUN) mkdocs build --site-dir build/site
 
+.PHONY: slides
+slides: ## Presentación de la defensa (LaTeX, plantilla UC3M) en presentacion/ReqExec.pdf
+	git submodule update --init presentacion/plantillas
+	cd presentacion && TEXINPUTS=.:plantillas/beamer-uc3m//: latexmk -lualatex -interaction=nonstopmode \
+	    -halt-on-error -outdir=build ReqExec.tex && cp build/ReqExec.pdf ReqExec.pdf
+
 .PHONY: demo
 demo: ## Verifica los requisitos de ejemplo en consola y genera build/report.html
 	$(RUN) reqexec demo

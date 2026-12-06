@@ -1,0 +1,473 @@
+% Memoria final de ReqExec: presentación de la defensa (HU-25).
+% Plantilla beamer UC3M del submódulo plantillas/ (Ragarr/Plantillas-LaTeX).
+% Compilar desde la raíz del repositorio:  make slides  ->  presentacion/ReqExec.pdf
+\documentclass[aspectratio=169,9pt]{beamer}
+\usetheme{uc3m}
+\renewcommand{\ucmimgpath}{plantillas/beamer-uc3m/logos/}
+\graphicspath{{../docs/img/}}
+
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\title{ReqExec: requisitos ejecutables verificados por planificación}
+\date{Digitalización de Ingeniería de Sistemas Complejos · Diciembre 2026}
+\author{Raúl Aguilar Arroyo · Alberto Penas Díaz · Héctor Alvarez\\
+        Andrea López · Arturo Hernanz}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+% ==========================================================================
+\section{El problema}
+
+\begin{frame}{Los requisitos se comprueban tarde y a mano}
+\begin{twocols}
+  \panelheading{Síntoma}
+
+  Los requisitos de un sistema ciberfísico están en texto. Sus incumplimientos y
+  los conflictos entre ellos se descubren en revisión manual o en integración, y
+  esa revisión no es reproducible.
+
+  \panelheading{Causa}
+
+  El texto es ambiguo y no tiene un vínculo ejecutable con un modelo del sistema.
+  El recurso más a mano, preguntar a un LLM, no es determinista ni deja una
+  evidencia que otra persona pueda comprobar.
+\nextcol
+  \panelheading{Por qué importa}
+
+  \begin{itemize}
+    \item Un defecto de requisitos corregido al escribirlo cuesta mucho menos que
+          uno que llega a integración (Boehm y Basili, 2001).
+    \item En dominios certificados hay que demostrar, con evidencia trazable, que
+          cada requisito se ha comprobado.
+    \item Traducir texto a PDDL con un LLM da resultados que parecen correctos
+          pero no lo son: con GPT-4o, el 94,4\,\% es resoluble y solo el
+          24,8\,\% es semánticamente correcto (Planetarium, 2025).
+  \end{itemize}
+\end{twocols}
+\end{frame}
+
+\begin{frame}{Hipótesis}
+  \panelheading{Si \dots}
+
+  los requisitos se formalizan con un LLM a una representación tipada aprobada
+  por una persona y se verifican con un planificador PDDL sobre un dominio
+  curado,
+
+  \panelheading{entonces \dots}
+
+  la exactitud de los veredictos es mayor y reproducible (idéntica en 10 de 10
+  ejecuciones),
+
+  \panelheading{respecto a \dots}
+
+  pedir a un LLM que juzgue directamente esos mismos requisitos, sin verificador
+  simbólico, medido sobre un conjunto dorado de al menos 30 requisitos con
+  incumplimientos y conflictos introducidos.
+\end{frame}
+
+\begin{frame}{Objetivos}
+  \panelheading{Objetivo general}
+
+  Desarrollar un sistema que traduzca requisitos en lenguaje natural a una
+  representación tipada aprobada por una persona y los verifique de forma
+  determinista con un planificador PDDL, con evidencia ejecutable y trazable.
+
+  \vspace{0.6em}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    OE1 & Analizar el estado de la cuestión \\
+    OE2 & Diseñar la arquitectura que separa el LLM del núcleo determinista \\
+    OE3 & Implementar el flujo requisito $\to$ IR $\to$ aprobación $\to$ PDDL $\to$ veredicto \\
+    OE4 & Integrar estándares de trazabilidad (SysML v2, RDF, SHACL) \\
+    OE5 & Evaluar la hipótesis (P1--P4) frente a un LLM que juzga sin verificador \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ==========================================================================
+\section{Necesidades del negocio}
+
+\begin{frame}{Quién lo usa y qué necesita}
+\begin{twocols}
+  \panelheading{Ingeniería de requisitos}
+
+  \begin{itemize}
+    \item Saber al escribir un requisito si se puede cumplir.
+    \item Detectar requisitos incompatibles y cuáles chocan.
+    \item Seguir trabajando en sus herramientas (Excel, DOORS, SysML).
+  \end{itemize}
+
+  \panelheading{Verificación y certificación}
+
+  \begin{itemize}
+    \item Un veredicto reproducible, no una opinión.
+    \item Una evidencia que se pueda auditar: un plan o un contraejemplo.
+    \item Trazabilidad del requisito a la evidencia.
+  \end{itemize}
+\nextcol
+  \panelheading{Dirección técnica}
+
+  \begin{itemize}
+    \item Usar IA generativa sin perder el control: nada se verifica sin la
+          aprobación de una persona.
+    \item Cambiar de proveedor de LLM sin tocar código.
+    \item Reutilizar el sistema en otros dominios sin programar.
+    \item Desplegarlo en una máquina limpia con un solo comando.
+  \end{itemize}
+\end{twocols}
+\end{frame}
+
+\begin{frame}{Requisitos del sistema}
+\begin{twocols}
+  \panelheading{17 funcionales}
+
+  \begin{itemize}
+    \item Importar requisitos desde YAML, Excel, ReqIF, SysML v2 y OSLC RM.
+    \item Formalizar con IA generativa a una IR tipada y validada.
+    \item Ningún requisito se verifica sin aprobación humana.
+    \item Veredicto por patrón con plan o contraejemplo validado.
+    \item Subconjunto mínimo de requisitos en conflicto.
+    \item Grafo RDF de trazabilidad validado con SHACL.
+    \item Dominios declarados como perfiles, sin código.
+  \end{itemize}
+\nextcol
+  \panelheading{6 no funcionales}
+
+  \begin{itemize}
+    \item Proveedor de LLM configurable por variables de entorno.
+    \item Mismo veredicto y mismo plan en ejecuciones repetidas.
+    \item Funciona sin red con respuestas grabadas.
+    \item \texttt{make all} en una máquina limpia.
+    \item Cobertura $\geq$ 80\,\%, ruff y mypy sin errores.
+    \item Menos de 10\,s por verificación.
+  \end{itemize}
+
+  \panelheading{Estado}
+
+  Los 23 requisitos están hechos y cada uno tiene al menos una prueba.
+\end{twocols}
+\end{frame}
+
+\begin{frame}{El hueco en el estado de la cuestión}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Trabajo & Qué hace & Qué le falta \\
+    \midrule
+    LLM+P, Guan et al. & LLM $\to$ PDDL y planificador & Resuelven tareas; no verifican requisitos \\
+    Planetarium, Text2World & Benchmarks de texto a PDDL & Miden el problema; no lo resuelven \\
+    nl2spec & LLM $\to$ LTL con persona en el bucle & Sin ejecución ni evidencia \\
+    SysMBench, Dehn et al. & LLM $\to$ SysML v2 & Generan el modelo; no verifican \\
+    FRET (NASA) & Lenguaje estructurado $\to$ lógica temporal & Exige escribir en un lenguaje restringido \\
+    StrictDoc & Requisitos versionados y trazados & Trazabilidad sin verificación \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  Ninguno combina las tres cosas: \textbf{traducción con IA}, \textbf{veredicto
+  formal con evidencia} y \textbf{trazabilidad estándar}.
+\end{frame}
+
+% ==========================================================================
+\section{Arquitectura}
+
+\begin{frame}{Del texto al veredicto}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+      box/.style={draw=uc3mblue, rounded corners=2pt, fill=white, minimum height=2.2em,
+                  text width=5.8em, align=center, font=\small},
+      ai/.style={box, fill=uc3mlight!45},
+      arr/.style={-{Stealth}, uc3mblue, thick},
+      node distance=1.1em]
+    \node[box] (t) {Requisito en texto};
+    \node[ai, right=of t] (ir) {IR tipada (LLM)};
+    \node[box, right=of ir] (ok) {Aprobación humana};
+    \node[box, right=of ok] (p) {Problema PDDL};
+    \node[box, right=of p] (pl) {Planificador};
+    \node[box, right=of pl] (v) {Veredicto + plan validado};
+    \foreach \a/\b in {t/ir, ir/ok, ok/p, p/pl, pl/v} \draw[arr] (\a) -- (\b);
+    \draw[dashed, bodygray] ($(ok.north west)+(-0.55em,1.6em)$) -- ($(ok.south west)+(-0.55em,-1.6em)$)
+      node[below, font=\scriptsize, text=bodygray] {frontera};
+  \end{tikzpicture}}
+
+  \vspace{1.5em}
+  \raggedright
+  \panelheading{La decisión clave (ADR-001)}
+
+  El LLM solo propone la representación. A partir de la aprobación todo es
+  determinista: compilar a PDDL, planificar y validar el plan no usan red, hora
+  ni azar. Por eso el mismo requisito da siempre el mismo veredicto, y cada
+  veredicto trae su evidencia.
+\end{frame}
+
+\begin{frame}{Patrones y veredictos}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Patrón & Qué expresa & Veredicto y evidencia \\
+    \midrule
+    Capacidad & El sistema debe poder alcanzar un estado & Se cumple, con el plan \\
+    Seguridad & Un estado nunca debe alcanzarse & Se viola, con el contraejemplo \\
+    Invariante & Una variable respeta una cota durante una misión & Se cumple o la misión es imposible \\
+    Acción prohibida & Una acción no se usa durante una misión & Se cumple o la misión es imposible \\
+    Límite de pasos & La misión se completa en $\leq N$ acciones & Se cumple o la misión es imposible \\
+    No formalizable & Subjetivo, temporal o fuera del dominio & Se explica por qué \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  Sobre un conjunto de requisitos, el verificador comprueba si se pueden cumplir
+  a la vez y, si no, devuelve el \textbf{subconjunto mínimo en conflicto}.
+\end{frame}
+
+\begin{frame}{Un núcleo universal y un perfil por dominio}
+\begin{twocols}
+  \panelheading{Núcleo (alineado con IEEE 1872)}
+
+  Agentes, ubicaciones, objetos, capacidades y recursos, con su dominio PDDL
+  curado y revisado por el equipo. Es igual para todos los dominios.
+
+  \panelheading{Perfil del dominio}
+
+  Un fichero YAML declara las clases, los objetos, el vocabulario y el escenario
+  inicial. No hay que escribir PDDL ni código (ADR-010).
+\nextcol
+  \panelheading{Tres dominios}
+
+  \begin{itemize}
+    \item \textbf{Célula AMR:} un robot recoge, inspecciona y entrega una pieza.
+    \item \textbf{Logística hospitalaria:} medicación y muestras, sin código nuevo.
+    \item \textbf{Almacén:} el LLM propone el perfil a partir de documentos de la
+          empresa y una persona lo revisa (ADR-011).
+  \end{itemize}
+\end{twocols}
+\end{frame}
+
+\begin{frame}{Definido en términos de estándares}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Estándar & Para qué \\
+    \midrule
+    ISO/IEC/IEEE 29148, EARS & Atributos del requisito y redacción normalizada \\
+    IEEE 1872 (CORA) & Estructura del núcleo ontológico \\
+    PDDL & Problemas de planificación que deciden el veredicto \\
+    SysML v2 y Systems Modeling API & Exportación y lectura desde un repositorio SysML v2 \\
+    ReqIF 1.2, Office Open XML & Intercambio con herramientas corporativas y Excel \\
+    OSLC RM / QM & Repositorios de requisitos y vocabulario de trazabilidad \\
+    OWL, RDF, SHACL, SPARQL, PROV-O & Ontología y grafo de trazabilidad validado y consultable \\
+    OpenAPI, REST & API del sistema \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ==========================================================================
+\section{Solución tecnológica}
+
+\begin{frame}{Tecnología}
+\begin{twocols}
+  \panelheading{Núcleo}
+
+  \begin{itemize}
+    \item Python 3.12 tipado, monolito modular (ADR-005).
+    \item unified-planning con Fast Downward (óptimo) y pyperplan.
+    \item Validación de cada plan antes de mostrarlo.
+  \end{itemize}
+
+  \panelheading{IA generativa}
+
+  \begin{itemize}
+    \item GitHub Copilot SDK, con la cuenta de Copilot o clave propia (OpenAI,
+          Anthropic, Azure).
+    \item Modo \emph{replay}: respuestas grabadas para trabajar sin red.
+  \end{itemize}
+\nextcol
+  \panelheading{Interfaces}
+
+  \begin{itemize}
+    \item Web de la demo sin dependencias de JavaScript.
+    \item API REST con FastAPI y OpenAPI.
+    \item CLI \texttt{reqexec}: verificar, convertir, publicar, proponer perfiles.
+  \end{itemize}
+
+  \panelheading{Trazabilidad}
+
+  \begin{itemize}
+    \item rdflib y pySHACL: grafo requisito $\to$ IR $\to$ problema $\to$
+          veredicto $\to$ plan.
+    \item Matriz Requisitos $\leftrightarrow$ ADR $\leftrightarrow$ Componentes
+          $\leftrightarrow$ Pruebas generada en cada cambio.
+  \end{itemize}
+\end{twocols}
+\end{frame}
+
+\begin{frame}{La web: el contraejemplo, paso a paso}
+  \ucmfigure{web-contraejemplo}
+\end{frame}
+
+\begin{frame}{DevOps: un solo comando y una tubería automática}
+\begin{twocols}
+  \panelheading{\texttt{make all}}
+
+  Instala, comprueba, documenta, construye la imagen Docker, la despliega y
+  comprueba que responde, en una máquina limpia y sin pasos manuales.
+
+  \panelheading{Integración continua}
+
+  En cada cambio: ruff, mypy, 168 pruebas unitarias, funcionales y de
+  integración (cobertura del 92\,\%), matriz de trazabilidad y \texttt{make all}.
+\nextcol
+  \panelheading{Entrega continua}
+
+  \begin{itemize}
+    \item Imagen pública en GHCR en cada cambio de \texttt{main}.
+    \item Documentación publicada en GitHub Pages.
+    \item \emph{Release} con imagen y paquete al etiquetar una versión.
+  \end{itemize}
+
+  \panelheading{Métricas de calidad}
+
+  Complejidad ciclomática e índice de mantenibilidad (radon) en cada
+  publicación de la documentación.
+\end{twocols}
+\end{frame}
+
+\begin{frame}{Proceso: Scrum en GitHub}
+\begin{twocols}
+  \panelheading{Planificación}
+
+  \begin{itemize}
+    \item 4 sprints, 26 historias de usuario y 5 épicas (OE1--OE5) en un
+          GitHub Project con responsable, fechas, requisitos y rama.
+    \item Una rama por historia, integración por \emph{pull request} con la CI
+          en verde.
+    \item Review y retrospectiva de cada sprint en \texttt{docs/proceso/}.
+  \end{itemize}
+\nextcol
+  \panelheading{Roles}
+
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Product Owner & Raúl \\
+    Scrum Master & Alberto \\
+    Desarrollo & Héctor, Andrea, Arturo \\
+    \bottomrule
+  \end{tabular}
+
+  \panelheading{Decisiones}
+
+  13 ADR, cada uno con los requisitos a los que responde.
+\end{twocols}
+\end{frame}
+
+% ==========================================================================
+\section{Resultados}
+
+\begin{frame}{Evaluación de la hipótesis}
+\begin{twocols}
+  \panelheading{Conjunto dorado}
+
+  37 casos de dos dominios: 12 con incumplimiento o conflicto introducido y 6 no
+  formalizables, con el veredicto esperado fijado antes de evaluar.
+
+  \panelheading{Referencia}
+
+  Un LLM (GitHub Copilot) que juzga los mismos requisitos con la misma
+  descripción del dominio, sin verificador. Diez ejecuciones de cada uno.
+\nextcol
+  \panelheading{Resultados}
+
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    & ReqExec & LLM juez \\
+    \midrule
+    P1 · exactitud & \textbf{100\,\%} & 88\,\% \\
+    P2 · reproducibilidad & \textbf{100\,\%} & 70\,\% \\
+    P3 · sensibilidad & \textbf{100\,\%} & 74\,\% \\
+    P3 · fallos dados por buenos & \textbf{0} & 2,9 \\
+    P4 · tiempo por requisito & 0,13\,s & -- \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  Se cumplen todos los umbrales: la hipótesis se corrobora.
+\end{twocols}
+\end{frame}
+
+\begin{frame}{Dónde se equivoca el LLM solo}
+\begin{twocols}
+  \panelheading{Conflictos que no ve}
+
+  Tres requisitos del hospital se cumplen por separado pero no a la vez. El LLM
+  juez no lo detecta en \textbf{ninguna} de las 10 ejecuciones; ReqExec lo
+  detecta siempre y señala los tres requisitos.
+
+  \panelheading{Incumplimientos que da por buenos}
+
+  «No se entrega medicación sin verificar su código»: nada en el sistema lo
+  impide, pero el LLM juez dice que se cumple en 8 de cada 10 ejecuciones.
+\nextcol
+  \panelheading{Respuestas que cambian}
+
+  Con exactamente el mismo requisito, el LLM juez cambia de veredicto entre
+  ejecuciones en 4 casos de la célula AMR (6 de 10 aciertos).
+
+  \panelheading{Conclusión}
+
+  El LLM es bueno traduciendo, no decidiendo. Por eso en ReqExec traduce, una
+  persona aprueba y el planificador decide.
+\end{twocols}
+\end{frame}
+
+\begin{frame}{Conclusiones}
+  \begin{itemize}
+    \item ReqExec convierte requisitos en texto en \textbf{veredictos
+          reproducibles con evidencia}: un plan, un contraejemplo o el
+          subconjunto mínimo en conflicto.
+    \item Separar el LLM del núcleo determinista da \textbf{exactitud y
+          reproducibilidad} que un LLM solo no alcanza (100\,\% frente a 88\,\% y
+          70\,\%).
+    \item Los dominios nuevos se declaran con un perfil, \textbf{sin programar}, y
+          el propio LLM ayuda a proponerlos.
+    \item Todo está definido en \textbf{estándares}: ReqIF, SysML v2, OSLC, RDF,
+          SHACL y OpenAPI, con trazabilidad del requisito a la evidencia.
+    \item El sistema se construye, prueba, documenta y despliega con
+          \textbf{un solo comando}, y se gestiona con Scrum en GitHub.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Pruébalo}
+\begin{twocols}
+  \panelheading{En 2 minutos, con Docker}
+
+  \texttt{docker run --rm -p 8000:8000 \textbackslash}\\
+  \texttt{\ \ -e REQEXEC\_LLM\_PROVIDER=copilot \textbackslash}\\
+  \texttt{\ \ -e GH\_TOKEN=<token> \textbackslash}\\
+  \texttt{\ \ ghcr.io/codificandoalonso/reqexec:main}
+
+  \vspace{0.6em}
+  Y abrir \url{http://localhost:8000}.
+
+  \panelheading{Desde el código}
+
+  \texttt{git clone \dots \&\& make all}
+\nextcol
+  \panelheading{Documentación}
+
+  \url{https://codificandoalonso.github.io/ReqExec/}
+
+  \panelheading{Repositorio}
+
+  \url{https://github.com/CodificandoAlonso/ReqExec}
+
+  \vspace{1.5em}
+  \centering
+  {\ucmframetitlefont\color{uc3mblue} ¡Gracias!}
+\end{twocols}
+\end{frame}
+
+\end{document}
